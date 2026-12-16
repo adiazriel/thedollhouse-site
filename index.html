@@ -60,7 +60,7 @@ dl{margin:44px 0 0;display:grid;gap:26px}@media(min-width:600px){dd{max-width:24
 /* the key */
 .key{position:relative;overflow:hidden;min-height:100vh;min-height:100svh;display:grid;align-items:center}
 .key figure{position:absolute;inset:0;margin:0}
-.key figure img{position:absolute;right:-3vw;top:50%;translate:0 -50%;width:82vw;aspect-ratio:16/9;object-fit:cover;display:block}
+.key figure img{position:absolute;right:2vw;top:50%;translate:0 -50%;width:74vw;aspect-ratio:16/9;object-fit:cover;display:block}
 #dim{position:absolute;inset:0;background:radial-gradient(ellipse 34% 52% at 66% 46%,#12040a40,#12040ad0);transition:opacity 1.4s}
 .veil{position:absolute;inset:0;background:linear-gradient(90deg,#12040af5 26%,#12040a00 46%),linear-gradient(var(--night),transparent 22%,transparent 80%,var(--night))}
 .ask{position:relative;padding-block:120px}.ask>*{max-width:430px}
@@ -129,7 +129,7 @@ footer{padding-block:40px;font-size:16px;border-top:1px solid #f6d9cc1a}
 .req .body{position:relative;margin-top:-8px;padding:0 24px clamp(32px,5vh,44px)}
 .req #s1,.req #s2{display:flex;flex-direction:column;align-items:center;text-align:center;width:var(--col);margin-inline:auto}
 .req #s1[hidden],.req #s2[hidden]{display:none}
-.req .eye{display:flex;align-items:center;justify-content:center;gap:12px;margin:0;max-width:none;font-size:11px;line-height:16px;font-weight:500;letter-spacing:.3em;text-indent:.3em;text-transform:uppercase;color:var(--brass)}
+.req .eye{display:flex;align-items:center;justify-content:center;gap:12px;margin:0;max-width:none;font-size:12px;line-height:16px;font-weight:500;letter-spacing:.3em;text-indent:.3em;text-transform:uppercase;color:var(--brass)}
 .req .eye::before,.req .eye::after{content:"";width:24px;height:1px;background:#e6b27480}
 .req h2{margin-top:16px;font-size:clamp(34px,4.6vw,46px);line-height:1.02;max-width:none}
 .req h2 em{font-style:italic}
@@ -138,7 +138,7 @@ footer{padding-block:40px;font-size:16px;border-top:1px solid #f6d9cc1a}
 @keyframes unfold{from{opacity:0;clip-path:inset(48% 0 48% 0)}to{opacity:1;clip-path:inset(0)}}
 @keyframes fade{from{opacity:0}}
 .req form{display:flex;flex-direction:column;align-items:stretch;gap:0;width:100%;margin-top:32px}
-.req label{display:block;text-align:center;font-size:11px;line-height:16px;font-weight:500;letter-spacing:.24em;text-indent:.24em;text-transform:uppercase;color:var(--soft)}
+.req label{display:block;text-align:center;font-size:12px;line-height:16px;font-weight:500;letter-spacing:.24em;text-indent:.24em;text-transform:uppercase;color:var(--soft)}
 .req input{width:100%;min-height:48px;margin-top:8px;padding:0 0 8px;border:0;border-bottom:1px solid #e6b27480;border-radius:0;background:none;color:var(--blush);text-align:center;
  font:400 19px/1.3 "Instrument Sans",system-ui,sans-serif;letter-spacing:.01em;transition:border-color .4s}
 .req input:focus{outline:0;border-bottom-color:var(--blush)}.req input:focus-visible{outline:0;box-shadow:0 1px 0 var(--blush)}
@@ -156,6 +156,27 @@ footer{padding-block:40px;font-size:16px;border-top:1px solid #f6d9cc1a}
 .req .x:hover,.req .x:focus-visible{background:#12040ab3;border-color:#e6b274a6;color:var(--brass)}
 .req .x:hover svg,.req .x:focus-visible svg{rotate:90deg}
 .req .x:focus-visible{outline:2px solid var(--blush);outline-offset:3px}
+/* phones and tablets: a shorter walk through the door, and "Step inside" rises as the dark settles,
+   so there is no empty black stretch between them */
+@media(max-width:999px){.door{height:205vh;height:205svh}.vowed{position:relative;z-index:1;margin-top:-34vh;margin-top:-34svh}}
+/* the hand with the key: on phones and tablets, the whole hand, key and ribbon inside the screen
+   (they sit between 33% and 98% of the picture's width) */
+@media(max-width:999px){.key figure{height:auto}.key figure img{width:141vw;max-width:none;height:auto;aspect-ratio:16/9;margin-left:-42vw}
+ /* the page ends where its last words end: no filler under the last button */
+ .key{min-height:0}.ask{padding-bottom:72px}}
+/* phones: the request fills the screen, and only the part the keyboard leaves visible.
+   --vh / --vt follow the visual viewport, so the field and the button stay above the keyboard. */
+@media (max-width:640px),(max-height:500px) and (pointer:coarse){
+ html.lock{overflow:hidden}
+ .req{position:fixed;inset:var(--vt,0px) 0 auto 0;width:100%;max-width:none;height:var(--vh,100dvh);max-height:none;margin:0;box-shadow:none;
+  background:radial-gradient(130% 60% at 50% 0%,#2a0a14,#170509 60%,var(--night))}
+ .req .in{min-height:100%;display:flex;flex-direction:column}
+ .req .pic{margin-top:auto;flex:none}
+ .req .body{margin-bottom:auto;padding-bottom:40px}
+ .req .x{top:16px;right:16px}
+ /* the keyhole keeps the card's width, so its fade never reaches the picture's straight edges */
+ .req .pic{width:190px;margin-inline:auto;-webkit-mask:radial-gradient(closest-side,#000 46%,transparent);mask:radial-gradient(closest-side,#000 46%,transparent)}
+}
 /* closing folds the card back to a line and lets it fade: the unfold, in reverse */
 .req.closing{animation:fold .7s cubic-bezier(.6,0,.4,1) forwards}.req.closing::backdrop{animation:unfade .7s ease forwards}
 @keyframes fold{from{opacity:1;clip-path:inset(0)}to{opacity:0;clip-path:inset(48% 0 48% 0)}}
@@ -227,21 +248,27 @@ const KEY='360f132c-58c0-4dfa-89da-64afc5cf4c76';
 const d=$('req'),em=$('em'),err=$('err'),go=document.querySelector('#f .cta');
 const open=e=>{e.preventDefault();$('s1').hidden=false;$('s2').hidden=true;d.classList.remove('done');d.setAttribute('aria-labelledby','req-t');
  err.textContent='';em.removeAttribute('aria-invalid');go.removeAttribute('aria-busy');$('go-t').textContent='Send my request';
- d.showModal();em.focus()};
+ document.documentElement.classList.add('lock');d.showModal();fit();em.focus()};
 document.querySelectorAll('a[href="#key"]').forEach(a=>a.addEventListener('click',open));
+/* phones: keep the dialog sized to the visible screen, and the field and button above the keyboard */
+const vv=window.visualViewport;
+const keep=()=>{if(document.activeElement!==em)return;const t=d.getBoundingClientRect(),b=go.getBoundingClientRect(),over=b.bottom+16-(t.top+d.clientHeight);if(over>0)d.scrollTop+=over};
+const fit=()=>{if(!d.open||!vv)return;d.style.setProperty('--vh',vv.height+'px');d.style.setProperty('--vt',vv.offsetTop+'px');keep()};
+if(vv){vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit)}
+em.addEventListener('focus',()=>{fit();setTimeout(fit,350)});
 let auto=0;
 const shut=()=>{clearTimeout(auto);if(!d.open||d.classList.contains('closing'))return;
  if(matchMedia('(prefers-reduced-motion:reduce)').matches){d.close();return}
  d.classList.add('closing');setTimeout(()=>{if(d.classList.contains('closing'))d.close()},720)};
 d.addEventListener('cancel',e=>{e.preventDefault();shut()});
-d.addEventListener('close',()=>{clearTimeout(auto);d.classList.remove('done','closing')});
+d.addEventListener('close',()=>{clearTimeout(auto);document.documentElement.classList.remove('lock');d.classList.remove('done','closing')});
 
 d.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',shut));
 d.addEventListener('click',e=>{if(e.target===d)shut()});
 em.addEventListener('input',()=>{if(em.getAttribute('aria-invalid')&&em.checkValidity()){em.removeAttribute('aria-invalid');err.textContent=''}});
 $('f').addEventListener('submit',async e=>{e.preventDefault();
  const v=em.value.trim();em.value=v;
- if(!v||!em.checkValidity()||!/\.[^.@]{2,}$/.test(v)){em.setAttribute('aria-invalid','true');err.textContent=v?'That email doesn’t look complete.':'Please enter your email.';em.focus();return}
+ if(!v||!em.checkValidity()||!/\.[^.@]{2,}$/.test(v)){em.setAttribute('aria-invalid','true');err.textContent=v?'That email doesn’t look complete.':'Please enter your email.';em.focus();keep();return}
  go.setAttribute('aria-busy','true');$('go-t').textContent='Sending…';
  if($('bot').checked)return;
  if(KEY){try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:KEY,subject:'A key request',from_name:'The Dollhouse website',email:v,message:'A new key request from '+v+'. Send the questionnaire to this address.'})});const j=await r.json().catch(()=>({}));if(!r.ok||!j.success)throw 0}
