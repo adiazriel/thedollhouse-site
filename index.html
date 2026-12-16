@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>The Dollhouse</title>
+<meta name="description" content="The Dollhouse. An invitation-only society of connection and desire.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preload" as="image" href="door.jpg">
+<link rel="preload" as="image" href="key.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--night:#12040a;--blush:#f6d9cc;--soft:#d3aa9f;--brass:#e6b274}
+*{box-sizing:border-box;min-width:0}html{background:var(--night);scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--blush);font:18px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:400;line-height:1.04;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h1{font-size:clamp(46px,8vw,116px)}h2{font-size:clamp(38px,5.6vw,80px)}
+p{margin:0;max-width:40ch;text-wrap:pretty}
+:focus-visible{outline:2px solid var(--blush);outline-offset:5px}
+.g{padding-inline:max(5vw,20px)}
+header{position:absolute;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;padding-block:16px}
+header b{font:500 22px "Bodoni Moda",Didot,serif}
+header a{display:inline-flex;align-items:center;min-height:44px;color:var(--blush);text-underline-offset:7px;text-decoration-color:var(--brass)}
+/* the door */
+.door{position:relative;height:240vh;height:240svh}
+.view{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+img{color:transparent;font-size:0}
+#img{position:absolute;max-width:none;will-change:transform}
+#candle{position:absolute;inset:0;background:radial-gradient(circle clamp(300px,36vw,560px) at var(--x,62%) var(--y,46%),#12040a00,#12040a26 45%,#12040a96)}
+.low{position:absolute;inset:0;background:linear-gradient(transparent 45%,#12040ab0 78%,var(--night))}
+#dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#black{position:absolute;inset:0;background:var(--night);opacity:0}
+.cap{position:absolute;inset:0 0 auto;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(34px,6.5vh,72px);text-shadow:0 1px 20px var(--night);pointer-events:none}
+.cap p{margin-top:18px;font-size:clamp(18px,1.5vw,22px)}
+.cta{pointer-events:auto;align-self:flex-start;display:inline-flex;align-items:center;min-height:54px;margin-top:28px;padding:0 30px;background:var(--brass);color:#24070d;font-weight:600;font-size:17px;text-decoration:none;text-shadow:none}.cta:hover{background:var(--blush)}
+.cap p{max-width:46ch}
+/* the descent: each picture dissolves into the next */
+.dark{overflow:clip}
+.line{position:relative;min-height:108vh;min-height:108svh;display:grid;align-items:center;padding-block:90px}
+.crop{position:absolute;inset-block:-9vh;background-repeat:no-repeat;background-size:cover}
+.say{position:relative;z-index:1;max-width:min(590px,43vw);text-shadow:0 1px 18px var(--night)}.r .say{margin-left:auto}
+.say p{margin-top:22px;color:var(--soft);font-size:20px}
+/* lighten lets each picture's black become the page's black, so no edges show */
+.hall .crop,.fall .crop,.floor .crop,.key figure img{mix-blend-mode:lighten}
+.hall{min-height:120vh;min-height:120svh}
+.hall .crop{inset:0 0 -9vh;background-image:url(corridor.jpg);background-position:72% 50%;filter:brightness(1.4);-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 76%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 76%,transparent)}
+.fall{min-height:max(110vh,94vw);min-height:max(110svh,94vw)}
+.fall .crop{inset-block:auto;top:50%;translate:0 -50%;left:-4vw;width:58vw;aspect-ratio:9/16;background-image:url(ribbon.jpg);-webkit-mask-image:linear-gradient(transparent,#000 18%,#000 76%,transparent);mask-image:linear-gradient(transparent,#000 18%,#000 76%,transparent)}
+.hand .crop{right:0;width:54%;background-image:url(curtain.jpg);background-position:0 34%;transform:scaleX(-1);-webkit-mask-image:linear-gradient(90deg,#000 50%,transparent),linear-gradient(transparent,#000 24%,#000 74%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,#000 50%,transparent),linear-gradient(transparent,#000 24%,#000 74%,transparent);mask-composite:intersect}
+.floor{min-height:0;padding-block:16vh 43vw}
+.floor .crop{inset:auto 0 0;width:100%;aspect-ratio:16/9;background-image:url(table.jpg);filter:brightness(1.15);-webkit-mask-image:linear-gradient(transparent 4%,#000 36%,#000 72%,transparent);mask-image:linear-gradient(transparent 4%,#000 36%,#000 72%,transparent)}
+.floor .say{max-width:none}
+dl{margin:44px 0 0;display:grid;gap:26px}@media(min-width:600px){dd{max-width:24ch}}dt{font:400 clamp(27px,2.7vw,36px)/1.15 "Bodoni Moda",Didot,serif}dd{margin:5px 0 0;color:var(--soft)}
+.keep{color:var(--brass)}
+/* discretion, alone in the dark after the door */
+.vowed{min-height:72vh;min-height:72svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding-block:10vh 14vh}
+.vowed h2{font-size:clamp(42px,7vw,104px)}.vowed p{margin-top:26px;max-width:46ch;text-wrap:balance;font-size:clamp(19px,1.6vw,23px)}.vowed p+p{margin-top:18px;color:var(--soft)}
+.hall h2 span{display:block;text-wrap:balance}.hall h2 span+span{margin-top:.28em}
+/* a quiet word */
+.word{padding-block:20vh 16vh}.word div{max-width:min(620px,48vw);margin-left:auto}
+.word p{margin-top:24px;color:var(--soft);font-size:20px}
+/* the key */
+.key{position:relative;overflow:hidden;min-height:100vh;min-height:100svh;display:grid;align-items:center}
+.key figure{position:absolute;inset:0;margin:0}
+.key figure img{position:absolute;right:-3vw;top:50%;translate:0 -50%;width:82vw;aspect-ratio:16/9;object-fit:cover;display:block}
+#dim{position:absolute;inset:0;background:radial-gradient(ellipse 34% 52% at 66% 46%,#12040a40,#12040ad0);transition:opacity 1.4s}
+.veil{position:absolute;inset:0;background:linear-gradient(90deg,#12040af5 26%,#12040a00 46%),linear-gradient(var(--night),transparent 22%,transparent 80%,var(--night))}
+.ask{position:relative;padding-block:120px}.ask>*{max-width:430px}
+.ask p{margin-top:18px;color:var(--soft)}
+form{display:grid;gap:26px;margin-top:38px}label{display:grid;gap:4px;font-weight:500}
+input{width:100%;min-height:54px;padding:6px 0;border:0;border-bottom:1px solid var(--brass);background:none;color:var(--blush);font:400 26px "Bodoni Moda",Didot,serif;border-radius:0}
+button{justify-self:start;min-height:54px;padding:0 30px;border:0;background:var(--brass);color:#24070d;font:600 17px "Instrument Sans",system-ui,sans-serif;cursor:pointer}button:hover{background:var(--blush)}
+form .vow{margin:0;color:var(--blush)}
+.ask .end{margin-top:34px;color:var(--blush);font:italic 400 clamp(22px,2vw,28px) "Bodoni Moda",Didot,serif}
+#sent{margin:18px 0 0;color:var(--brass);min-height:1.6em}
+footer{padding-block:28px 34px;color:var(--soft);font-size:15px}
+@media(max-width:999px){.word{padding-block:80px 90px}.word div{max-width:590px;margin-left:0}.key{display:block}.key figure{position:relative;height:58vh}.key figure img{position:static;translate:none;width:100%;height:100%;aspect-ratio:auto;object-position:67% 50%}.veil{background:linear-gradient(var(--night),transparent 22%,transparent 60%,var(--night))}.ask{padding-block:0 60px;margin-top:-40px}.line{display:block;min-height:0;padding-block:0 40px}.line .crop{position:relative;inset:auto;display:block;width:calc(100% + 40px);margin:0 -20px;height:66vh}.hall .crop{height:78vh;background-position:74% 50%}.fall .crop{translate:none;height:120vw;aspect-ratio:auto;background-position:50% 42%}.hand .crop{-webkit-mask-image:linear-gradient(transparent,#000 24%,#000 72%,transparent);mask-image:linear-gradient(transparent,#000 24%,#000 72%,transparent);-webkit-mask-composite:source-over;mask-composite:add}.floor{display:flex;flex-direction:column-reverse;align-items:stretch;padding-top:0}.floor .crop{height:56vh;aspect-ratio:auto;background-position:56% 50%;-webkit-mask-image:linear-gradient(transparent,#000 24%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 24%,#000 78%,transparent)}.say,.r .say{margin:-34px 0 0;max-width:590px}#dim{background:radial-gradient(ellipse 60% 60% at 52% 48%,#12040a2e,#12040ab8)}}
+/* QA pass: one type scale, one 12-column grid, one spacing rhythm */
+:root{--m:max(5vw,20px);--gut:24px;--col:calc((100vw - 2*var(--m) - 11*var(--gut))/12);
+ --h2:clamp(40px,5.6vw,80px);--lead:clamp(18px,1.4vw,21px);--s-title:24px;--s-cta:40px}
+.g{padding-inline:var(--m)}
+h2,.vowed h2{font-size:var(--h2);line-height:1.05}
+header a{font-size:17px}
+.cap p{margin-top:var(--s-title);font-size:var(--lead);max-width:46ch}
+.cta{margin-top:var(--s-cta)}
+.say p,.vowed p,.ask p{margin-top:var(--s-title);font-size:var(--lead);line-height:1.6;color:var(--soft);max-width:38ch}
+.vowed p{max-width:34ch}
+.say p,.vowed p,.ask p,.cap p{text-wrap:balance}
+.say{max-width:calc(var(--col)*6 + var(--gut)*5)}
+.r .say{margin-left:calc(var(--col)*6 + var(--gut)*6);max-width:calc(var(--col)*5 + var(--gut)*4)}
+.floor .say{max-width:none}
+dl{margin-top:56px;column-gap:var(--gut);row-gap:0}
+@media(min-width:600px){dl{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gut);row-gap:0}
+ dl>div{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:0}dl>div:nth-child(n+3){margin-top:40px}}
+@media(min-width:1100px){dl{grid-template-columns:repeat(4,minmax(0,1fr))}dl>div:nth-child(n+3){margin-top:0}}
+dl>div{border-top:1px solid #e6b27455;padding-top:20px}
+dt{font-size:clamp(26px,2.4vw,34px);line-height:1.15}
+dd{margin-top:8px;font-size:17px}
+.ask>*{max-width:calc(var(--col)*6 + var(--gut)*5)}
+.ask p{max-width:38ch}
+.ask .end{margin-top:40px;line-height:1.3;font-size:clamp(22px,2vw,28px);color:var(--blush);max-width:none}
+.ask .end+.cta{margin-top:var(--s-title)}
+#sent{margin-top:16px;font-size:16px}
+footer{padding-block:40px;font-size:16px;border-top:1px solid #f6d9cc1a}
+@media(max-width:999px){.say,.r .say{margin-left:0;max-width:590px}.ask>*{max-width:590px}
+ dl>div{padding-top:16px}}
+@media(max-width:599px){dl{row-gap:28px}}
+/* the key button: quiet, fine-lined, the key turns as you reach for it */
+.cta{position:relative;overflow:hidden;gap:14px;min-height:54px;padding:0 28px 0 22px;border-radius:999px;
+ background:#12040a59;border:1px solid #e6b274a6;color:var(--blush);text-shadow:none;
+ font-weight:500;font-size:14px;letter-spacing:.16em;text-transform:uppercase;
+ -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:border-color .5s,background-color .5s,color .5s}
+.cta::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 38%,#f6d9cc26 50%,transparent 62%);translate:-120% 0;transition:translate 1s ease}
+.cta:hover,.cta:focus-visible{background:#e6b2741f;border-color:var(--brass);color:#fff1e8}
+.cta:hover::after,.cta:focus-visible::after{translate:120% 0}
+.cta .k{width:20px;height:20px;fill:none;stroke:var(--brass);stroke-width:1.5;stroke-linecap:round;transition:rotate .6s cubic-bezier(.3,1.4,.5,1)}
+.cta:hover .k,.cta:focus-visible .k{rotate:-90deg}
+.cta span{position:relative}
+/* the key request: a dark letter that unfolds open */
+.req{width:min(540px,calc(100vw - 32px));max-height:calc(100dvh - 32px);padding:0;border:1px solid #e6b27459;color:var(--blush);
+ background:radial-gradient(130% 90% at 20% 0%,#3b101d,#1a060d 55%,var(--night));box-shadow:0 40px 120px -30px #000}
+.req::backdrop{background:#0a0206cc;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.req .in{position:relative;padding:clamp(36px,6vw,56px) clamp(24px,5vw,52px) clamp(32px,5vw,44px)}
+.req[open]{animation:unfold .8s cubic-bezier(.2,.75,.2,1)}.req[open]::backdrop{animation:fade .6s ease}
+@keyframes unfold{from{opacity:0;clip-path:inset(48% 0 48% 0)}to{opacity:1;clip-path:inset(0)}}
+@keyframes fade{from{opacity:0}}
+.req h2{font-size:clamp(36px,4.4vw,52px);margin-top:22px}
+.req p{margin-top:var(--s-title);color:var(--soft);font-size:var(--lead);line-height:1.6;max-width:34ch;text-wrap:balance}
+.req .kk{width:34px;height:34px;fill:none;stroke:var(--brass);stroke-width:1.2;stroke-linecap:round}
+.req[open] .kk{animation:turn 1.1s .35s cubic-bezier(.3,1.4,.5,1) both}.req .kk.on{rotate:-90deg;animation:none}
+@keyframes turn{from{rotate:0deg}to{rotate:-90deg}}
+.req form{display:grid;gap:0;margin-top:36px}
+.req label{font-size:15px;color:var(--soft);font-weight:500}
+.req input{margin-top:6px;font:400 20px/1.3 "Instrument Sans",system-ui,sans-serif;letter-spacing:.01em;border-bottom-color:#e6b27499;transition:border-color .4s}
+.req input:focus{outline:0;border-bottom-color:var(--blush)}.req input:focus-visible{outline:0;box-shadow:0 2px 0 var(--blush)}
+.req input[aria-invalid=true]{border-bottom-color:#f2a5a0}
+.req .err{margin:10px 0 0;min-height:1.5em;font-size:15px;color:#f2b8b0}
+.req .err:empty{min-height:0;margin:0}
+.req form .cta{margin-top:30px;justify-self:start}
+.req .cta[aria-busy=true]{opacity:.7;pointer-events:none}
+.req .fine{margin-top:22px;font-size:14px;color:#c9a096}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;min-height:0;display:grid;place-items:center;padding:0;border:0;background:none;color:var(--soft);cursor:pointer;border-radius:50%;transition:color .3s,rotate .5s}
+.x:hover{color:var(--blush);rotate:90deg}.x svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round}
+html:has(.req[open]){overflow:hidden}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+#ty:focus{outline:0}
+@media(prefers-reduced-motion:reduce){.req[open],.req[open]::backdrop,.req[open] .kk{animation:none}.req .kk{rotate:-90deg}.x:hover{rotate:none}}
+@media(prefers-reduced-motion:reduce){.cta::after{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.door{height:100vh;height:100svh}#dust{display:none}}
+</style></head><body>
+<header class="g"><b>The Dollhouse</b><a href="#key">Request a key</a></header>
+<main>
+<section class="door" id="door"><div class="view" id="view"><img id="img" src="door.jpg" alt="A lacquered red door standing ajar in the dark, warm light in the gap, a pink ribbon drifting out and a porcelain hand on the curtain"><div id="candle"></div><canvas id="dust" aria-hidden="true"></canvas><div class="low"></div><div id="black"></div></div>
+<div class="cap g"><h1>Curiosity opens doors.</h1><p>An invitation-only society of connection and desire.</p><a class="cta" href="#key"><svg class="k" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="12" r="4"/><path d="M11.5 12H21M18 12v3.2M15 12v2.4"/></svg><span>Request a key</span></a></div></section>
+<section class="vowed g"><h2>Step inside.</h2><p>Discretion is woven into everything. Who you are, and what you live here, stays protected.</p></section>
+<div class="dark">
+<section class="line hall g"><div class="crop" role="img" aria-label="A dark panelled corridor, a rose ribbon running along the carpet and under a closed red door with light beneath it"></div><div class="say"><h2>Leave your name behind.</h2><p>Be whoever you wish to be. Create your character. Choose your name.</p></div></section>
+<section class="line r fall g"><div class="crop" role="img" aria-label="A rose satin ribbon falling through darkness"></div><div class="say"><h2>Entrance is not promised.</h2><p>Madame&nbsp;D. reads each request herself, and meets a chosen few in a personal interview. What you share is seen only by her and her Doll&#8209;keeper.</p></div></section>
+<section class="line floor g"><div class="say"><h2>The House values.</h2><p>The full House rules are sent with each key request, and must be accepted.</p><dl>
+<div><dt>Curiosity is welcome.</dt><dd>Entitlement is not.</dd></div>
+<div><dt>A no is enough.</dt><dd>It needs no explanation.</dd></div>
+<div><dt>Elegance is a behaviour.</dt><dd>Not just a dress code.</dd></div>
+<div><dt>What happens here</dt><dd>stays here.</dd></div></dl></div><div class="crop" role="img" aria-label="A blank card, black evening gloves and an open gold pocket watch left on a marble table, the ribbon trailing between them"></div></section></div>
+<section class="key" id="key"><figure><img src="key.jpg" alt="A porcelain hand holding out an antique key tied with the rose ribbon" decoding="async"><div id="dim"></div><div class="veil"></div></figure>
+<div class="ask g"><h2>Now the mystery begins.</h2><p>Not everything is revealed at once.<br>The rest is yours to discover.</p><p class="end">A key is waiting. It might be yours.</p><a class="cta" id="go" href="#key"><svg class="k" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="12" r="4"/><path d="M11.5 12H21M18 12v3.2M15 12v2.4"/></svg><span>Request a key</span></a></div></section></main>
+<footer class="g">The Dollhouse.</footer>
+<dialog id="req" class="req" aria-labelledby="req-t">
+<div class="in">
+<button class="x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<div id="s1">
+<svg class="kk" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="12" r="4"/><path d="M11.5 12H21M18 12v3.2M15 12v2.4"/></svg>
+<h2 id="req-t">Request a key.</h2>
+<p>Leave your email. The questionnaire will reach you there, sent from the House.</p>
+<form id="f" novalidate><input type="checkbox" name="botcheck" id="bot" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true"><label for="em">Your email</label><input id="em" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required aria-describedby="err fine"><p id="err" class="err" role="alert"></p>
+<button class="cta" type="submit"><svg class="k" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="12" r="4"/><path d="M11.5 12H21M18 12v3.2M15 12v2.4"/></svg><span id="go-t">Send my request</span></button></form>
+<p id="fine" class="fine">Seen only by Madame&nbsp;D. and her Doll&#8209;keeper.</p>
+</div>
+<div id="s2" hidden>
+<svg class="kk on" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="12" r="4"/><path d="M11.5 12H21M18 12v3.2M15 12v2.4"/></svg>
+<h2 id="ty" tabindex="-1">Thank you, curious doll.</h2>
+<p>Your questionnaire will be sent to you shortly.</p>
+<button class="cta" type="button" data-close><span>Return to the House</span></button>
+<p id="pv" class="fine" hidden>Design preview: no request was sent.</p>
+</div>
+</div>
+</dialog>
+
+<script>{
+const $=i=>document.getElementById(i),R=1672/941,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),view=$('view');
+let H=0,W=0,seen=true,q=0;
+const draw=()=>{q=0;const y=scrollY,span=$('door').offsetHeight-H,p=calm||span<=0?0:clamp(y/span);
+ $('img').style.transform=`scale(${1+p*p*3.4})`;$('black').style.opacity=calm?0:clamp((p-.62)/.36);$('candle').style.opacity=1-p;seen=p<.98};
+const ask=()=>{if(!q)q=requestAnimationFrame(draw)};
+const size=()=>{W=view.clientWidth;H=view.clientHeight;const w=Math.max(W,H*R),h=w/R;
+ $('img').style.cssText+=`;width:${w}px;height:${h}px;top:${(H-h)/2}px;left:${clamp(W/2-.62*w,W-w,0)}px;transform-origin:61.5% 52%`;
+ const k=$('dust');k.width=W;k.height=H;draw()};
+size();addEventListener('resize',size);addEventListener('scroll',ask,{passive:true});
+if(matchMedia('(hover:hover)').matches)view.parentNode.addEventListener('pointermove',e=>{$('candle').style.setProperty('--x',e.clientX+'px');$('candle').style.setProperty('--y',e.clientY+'px')});
+/* dust in the light of the gap */
+if(!calm){const x=$('dust').getContext('2d'),m=Array.from({length:46},()=>({a:Math.random(),b:Math.random(),r:.5+Math.random()*1.3,s:.3+Math.random(),o:Math.random()*6}));
+ const tick=t=>{if(seen&&!document.hidden){x.clearRect(0,0,W,H);const c=W<800?.5:.62,f=W<800?.5:.2;for(const n of m){const yy=(n.b-t*.000012*n.s+9)%1||0,xx=c+(n.a-.5)*f*(.5+yy)+Math.sin(t*.0002*n.s+n.o)*.012;x.globalAlpha=(.25+.4*Math.sin(t*.0006*n.s+n.o))*Math.sin(Math.abs(yy)*3.14)*.9;if(x.globalAlpha>0){x.fillStyle='#ffd9a3';x.beginPath();x.arc(xx*W,Math.abs(yy)*H,n.r,0,7);x.fill()}}}requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+new IntersectionObserver(([e])=>{if(e.isIntersecting)$('dim').style.opacity=.08},{threshold:.45}).observe($('key'));
+/* the key request goes to service@thedollhouse.world through Web3Forms.
+   KEY: the access key Web3Forms sends to that address. Empty means design preview: nothing is sent. */
+const KEY='';
+const d=$('req'),em=$('em'),err=$('err'),go=document.querySelector('#f .cta');
+const open=e=>{e.preventDefault();$('s1').hidden=false;$('s2').hidden=true;d.setAttribute('aria-labelledby','req-t');
+ err.textContent='';em.removeAttribute('aria-invalid');go.removeAttribute('aria-busy');$('go-t').textContent='Send my request';
+ d.showModal();em.focus()};
+document.querySelectorAll('a[href="#key"]').forEach(a=>a.addEventListener('click',open));
+d.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>d.close()));
+d.addEventListener('click',e=>{if(e.target===d)d.close()});
+em.addEventListener('input',()=>{if(em.getAttribute('aria-invalid')&&em.checkValidity()){em.removeAttribute('aria-invalid');err.textContent=''}});
+$('f').addEventListener('submit',async e=>{e.preventDefault();
+ const v=em.value.trim();em.value=v;
+ if(!v||!em.checkValidity()||!/\.[^.@]{2,}$/.test(v)){em.setAttribute('aria-invalid','true');err.textContent=v?'That email doesn’t look complete.':'Please enter your email.';em.focus();return}
+ go.setAttribute('aria-busy','true');$('go-t').textContent='Sending…';
+ if($('bot').checked)return;
+ if(KEY){try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:KEY,subject:'A key request',from_name:'The Dollhouse website',email:v,message:'A new key request from '+v+'. Send the questionnaire to this address.'})});const j=await r.json().catch(()=>({}));if(!r.ok||!j.success)throw 0}
+  catch(_){go.removeAttribute('aria-busy');$('go-t').textContent='Send my request';err.textContent='The request could not be sent. Please try again in a moment.';return}}
+ else{await new Promise(r=>setTimeout(r,500));$('pv').hidden=false}
+ $('s1').hidden=true;$('s2').hidden=false;d.setAttribute('aria-labelledby','ty');$('ty').focus();$('dim').style.opacity=0});
+}</script></body></html>
