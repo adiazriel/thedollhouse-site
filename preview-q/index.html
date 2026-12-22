@@ -515,6 +515,17 @@ main>form{padding-bottom:0}
 .done .next-r{margin:0;font:500 13px/20px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--brass)}
 .done .journey .d{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal}
 @media(max-width:719px){.done .more{margin-top:40px}.done .journey .d{font-size:13px;line-height:18px}}
+/* v88: four steps on the received page */
+.done .journey{grid-template-columns:repeat(4,1fr)}
+.done .journey li:nth-child(4){animation-delay:1.45s}
+@keyframes j-drawv{from{scale:1 0}}
+@media(max-width:719px){
+ .done .journey{grid-template-columns:1fr;row-gap:20px;padding-left:28px;margin-top:16px}
+ .done .journey::before{left:4px;right:auto;top:10px;bottom:8px;width:1px;height:auto;transform-origin:50% 0;animation-name:j-drawv;
+  background:linear-gradient(180deg,var(--brass) 0%,#e6b27480 60%,#e6b27400 100%)}
+ .done .journey .node{position:absolute;left:-28px;top:5px}
+ .done .journey b{margin-top:0;font-size:15px;line-height:20px}
+ .done .journey .d{margin-top:2px;font-size:14px;line-height:20px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -623,7 +634,7 @@ main>form{padding-bottom:0}
 <div class="pic" aria-hidden="true"><img src="keyhole.jpg" alt=""></div>
 <h2 tabindex="-1">Request received.</h2>
 <div class="intro"><p>We take every request seriously, and each one receives our full attention.</p></div>
-<div class="more"><h3 class="next-r">What happens next</h3><ol class="journey"><li class="here"><span class="node" aria-hidden="true"></span><b>Your request</b><span class="d">Received.</span></li><li><span class="node" aria-hidden="true"></span><b>An interview</b><span class="d">If there is a match.</span></li><li><span class="node" aria-hidden="true"></span><b>An answer</b><span class="d">For everyone, within two weeks.</span></li></ol></div>
+<div class="more"><h3 class="next-r">What happens next</h3><ol class="journey"><li class="here"><span class="node" aria-hidden="true"></span><b>Your request</b><span class="d">Received.</span></li><li><span class="node" aria-hidden="true"></span><b>A first answer</b><span class="d">For everyone, within two weeks.</span></li><li><span class="node" aria-hidden="true"></span><b>An interview</b><span class="d">If there is a match.</span></li><li><span class="node" aria-hidden="true"></span><b>A final answer</b><span class="d">After the interview.</span></li></ol></div>
 </section>
 <nav class="nav" id="nav" hidden aria-label="Chapters">
 <button class="btn go" type="button" data-next><span id="next-t">Continue</span></button>
