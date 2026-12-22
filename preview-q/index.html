@@ -503,6 +503,9 @@ main>form{padding-bottom:0}
 .x:hover{background:#f6d9cc14}
 .x:focus{outline:0}
 .x:focus-visible{outline:2px solid var(--blush);outline-offset:2px}
+/* v85: the length rule under the field, bottom left */
+.lim{font-size:15px;line-height:20px;color:var(--soft)}
+.under:has(.err:not(:empty)) .lim{display:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -568,8 +571,8 @@ main>form{padding-bottom:0}
 <section data-ch="4" data-title="About you">
 <h2 tabindex="-1">About you.</h2>
 <div class="qs">
-<div class="q "><label for="about">Tell us a little about yourself, and what brings you to The&nbsp;Dollhouse.</label><p class="hint" id="about-h">Between 100 and 600 characters.</p><textarea id="about" name="about" required data-min="100" data-max="600" aria-describedby="about-h about-e"></textarea><div class="under"><p class="err" id="about-e"></p><p class="count" id="about-c">0 / 600</p></div></div>
-<div class="q "><label for="past">Have you been part of a similar community, or had relevant experiences you would like to tell us about?</label><p class="hint" id="past-h">Between 20 and 600 characters. If this is your first time, simply say so.</p><textarea id="past" name="past" required data-min="20" data-max="600" aria-describedby="past-h past-e"></textarea><div class="under"><p class="err" id="past-e"></p><p class="count" id="past-c">0 / 600</p></div></div>
+<div class="q "><label for="about">Tell us a little about yourself, and what brings you to The&nbsp;Dollhouse.</label><textarea id="about" name="about" required data-min="100" data-max="600" aria-describedby="about-l about-e"></textarea><div class="under"><p class="lim" id="about-l">Between 100 and 600 characters.</p><p class="err" id="about-e"></p><p class="count" id="about-c">0 / 600</p></div></div>
+<div class="q "><label for="past">Have you been part of a similar community, or had relevant experiences you would like to tell us about?</label><p class="hint" id="past-h">If this is your first time, simply say so.</p><textarea id="past" name="past" required data-min="20" data-max="600" aria-describedby="past-h past-l past-e"></textarea><div class="under"><p class="lim" id="past-l">Between 20 and 600 characters.</p><p class="err" id="past-e"></p><p class="count" id="past-c">0 / 600</p></div></div>
 </div>
 </section>
 <section data-ch="5" data-title="What draws you">
@@ -586,10 +589,10 @@ main>form{padding-bottom:0}
 <h2 tabindex="-1">The House values.</h2>
 <div class="qs">
 <fieldset class="q" aria-describedby="warn-e"><legend>Have you ever been warned, involved in a report of an incident, or asked to leave a similar community?</legend><div class="ch c4"><label><input type="radio" name="warn" value="Yes" required>Yes</label><label><input type="radio" name="warn" value="No">No</label></div><p class="err" id="warn-e"></p></fieldset>
-<div class="q " data-if="warn=Yes" hidden><label for="warn-d">Please tell us about the circumstances and context.</label><p class="hint" id="warn-d-h">Between 50 and 600 characters.</p><textarea id="warn-d" name="warn-d" required data-min="50" data-max="600" aria-describedby="warn-d-h warn-d-e"></textarea><div class="under"><p class="err" id="warn-d-e"></p><p class="count" id="warn-d-c">0 / 600</p></div></div>
-<div class="q "><label for="comfort">What would help you feel comfortable in the House, and how do you see your responsibility towards the other members?</label><p class="hint" id="comfort-h">Between 100 and 600 characters.</p><textarea id="comfort" name="comfort" required data-min="100" data-max="600" aria-describedby="comfort-h comfort-e"></textarea><div class="under"><p class="err" id="comfort-e"></p><p class="count" id="comfort-c">0 / 600</p></div></div>
-<div class="q "><label for="bounds">Are there boundaries, preferences or anything else we should know?</label><p class="hint" id="bounds-h">Optional, up to 600 characters. Share only what you are comfortable sharing.</p><textarea id="bounds" name="bounds" data-max="600" aria-describedby="bounds-h bounds-e"></textarea><div class="under"><p class="err" id="bounds-e"></p><p class="count" id="bounds-c">0 / 600</p></div></div>
-<div class="q "><label for="more">Is there anything else you would like to share?</label><p class="hint" id="more-h">Optional, up to 600 characters.</p><textarea id="more" name="more" data-max="600" aria-describedby="more-h more-e"></textarea><div class="under"><p class="err" id="more-e"></p><p class="count" id="more-c">0 / 600</p></div></div>
+<div class="q " data-if="warn=Yes" hidden><label for="warn-d">Please tell us about the circumstances and context.</label><textarea id="warn-d" name="warn-d" required data-min="50" data-max="600" aria-describedby="warn-d-l warn-d-e"></textarea><div class="under"><p class="lim" id="warn-d-l">Between 50 and 600 characters.</p><p class="err" id="warn-d-e"></p><p class="count" id="warn-d-c">0 / 600</p></div></div>
+<div class="q "><label for="comfort">What would help you feel comfortable in the House, and how do you see your responsibility towards the other members?</label><textarea id="comfort" name="comfort" required data-min="100" data-max="600" aria-describedby="comfort-l comfort-e"></textarea><div class="under"><p class="lim" id="comfort-l">Between 100 and 600 characters.</p><p class="err" id="comfort-e"></p><p class="count" id="comfort-c">0 / 600</p></div></div>
+<div class="q "><label for="bounds">Are there boundaries, preferences or anything else we should know?</label><p class="hint" id="bounds-h">Optional. Share only what you are comfortable sharing.</p><textarea id="bounds" name="bounds" data-max="600" aria-describedby="bounds-h bounds-l bounds-e"></textarea><div class="under"><p class="lim" id="bounds-l">Up to 600 characters.</p><p class="err" id="bounds-e"></p><p class="count" id="bounds-c">0 / 600</p></div></div>
+<div class="q "><label for="more">Is there anything else you would like to share?</label><p class="hint" id="more-h">Optional.</p><textarea id="more" name="more" data-max="600" aria-describedby="more-h more-l more-e"></textarea><div class="under"><p class="lim" id="more-l">Up to 600 characters.</p><p class="err" id="more-e"></p><p class="count" id="more-c">0 / 600</p></div></div>
 </div>
 </section>
 
