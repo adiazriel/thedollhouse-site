@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>The Dollhouse · Request to join</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* One system.
+   Space: 2 / 8 / 16 / 32; the button gets 48 above, 24 below. Controls: 48px high, 16px apart, shared edges.
+   Wide:  200 list + 56 gap + 672 form (two columns of 328, four of 156). */
+:root{color-scheme:dark;--night:#12040a;--blush:#f6d9cc;--soft:#d3aa9f;--brass:#e6b274;--err:#f2b8b0;
+ --line:#e6b27499;--edge:#e6b27480;--fill:#f6d9cc0a;--serif:"Bodoni Moda",Didot,serif;--sans:"Instrument Sans",system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box;min-width:0;margin:0}
+[hidden]{display:none!important}
+html{background:var(--night);scrollbar-gutter:stable;-webkit-text-size-adjust:100%}
+body{min-height:100vh;min-height:100svh;color:var(--blush);font:400 17px/28px var(--sans);-webkit-font-smoothing:antialiased;
+ background:radial-gradient(120% 60% at 50% -10%,#2a0a14,#170509 55%,var(--night) 90%) fixed}
+button,input,textarea,select{font:inherit;color:inherit;letter-spacing:inherit}
+.wrap{width:min(560px,100% - 40px);margin-inline:auto;padding-bottom:56px}
+
+/* head */
+.top{display:flex;justify-content:space-between;align-items:center;height:72px}
+.top b{font:500 20px/24px var(--serif)}
+.save{font-size:14px;line-height:20px;color:var(--soft);opacity:0;transition:opacity .4s}.save.on{opacity:1}
+.prog{position:relative;height:1px;background:#e6b27433}
+.prog i{position:absolute;inset:0 auto 0 0;width:0;background:var(--brass);transition:width .6s cubic-bezier(.2,.75,.2,1)}
+.step{margin-top:16px;font-size:14px;line-height:20px;color:var(--brass)}.step:empty{display:none}
+
+/* title */
+section{display:none;padding-top:24px}
+section.on{display:block;animation:unfold .5s cubic-bezier(.2,.75,.2,1)}
+@keyframes unfold{from{opacity:0;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(0)}}
+h1,h2{font:500 36px/40px var(--serif);font-variation-settings:'opsz' 11;text-wrap:balance}
+h1:focus,h2:focus{outline:0}
+.intro,.note{margin-top:24px;color:var(--soft);max-width:60ch;text-wrap:pretty}
+.intro p+p{margin-top:16px}.intro strong{color:var(--blush);font-weight:500}
+.small{margin-top:16px;font-size:14px;line-height:20px;color:var(--soft);max-width:60ch;text-wrap:pretty}
+
+/* the keyhole */
+.pic{position:relative;width:208px;height:200px;overflow:hidden;
+ -webkit-mask:radial-gradient(closest-side,#000 40%,transparent);mask:radial-gradient(closest-side,#000 40%,transparent)}
+.pic img{position:absolute;left:50%;top:50%;height:104%;width:auto;max-width:none;translate:-68.3% -46%;mix-blend-mode:lighten}
+.cover>.pic,.done>.pic{margin:0 auto 16px}
+.side{display:none}
+
+/* questions */
+.q{margin:40px 0 0;border:0;padding:0}
+.q>label,.q>legend{display:block;padding:0;font-size:18px;line-height:24px;font-weight:500;color:var(--blush);text-wrap:pretty;max-width:60ch}
+.hint{margin-top:4px;font-size:15px;line-height:20px;color:var(--soft);max-width:76ch;text-wrap:pretty}
+.q>input,.q>textarea,.q>select{display:block;width:100%;height:48px;margin-top:4px;padding:12px 0 11px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;
+ font-size:18px;line-height:24px;transition:border-color .3s}
+.q>input[type=number]{appearance:textfield;-moz-appearance:textfield}.q>input::-webkit-inner-spin-button{appearance:none;margin:0}
+.q>textarea{height:auto;min-height:72px;field-sizing:content;resize:none;overflow:hidden}
+.q>select{appearance:none;cursor:pointer;padding-right:32px;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23e6b274' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6l5 5 5-5'/%3E%3C/svg%3E") right 0 center/16px 16px no-repeat}
+.q>select option{background:#1d0710;color:var(--blush)}
+.q>input:hover,.q>textarea:hover,.q>select:hover{border-bottom-color:var(--brass)}
+.q>input:focus,.q>textarea:focus,.q>select:focus{outline:0;border-bottom-color:var(--blush);box-shadow:0 1px 0 var(--blush)}
+.q>[aria-invalid=true]{border-bottom-color:var(--err)}
+.err{margin-top:8px;font-size:15px;line-height:20px;color:var(--err)}.err:empty{display:none}
+
+/* answers: 44px rows, the mark centred on the first line */
+.ch{display:grid;column-gap:24px;margin:4px 0 -10px}
+.ch.c3{grid-template-columns:repeat(3,1fr)}.ch.c4{grid-template-columns:1fr 1fr}
+.ch label{display:grid;grid-template-columns:20px 1fr;column-gap:12px;align-items:start;min-height:44px;padding-block:10px;font-size:16px;line-height:24px;cursor:pointer;text-wrap:pretty}
+.ch input{appearance:none;width:20px;height:20px;margin-top:2px;border:1px solid var(--brass);border-radius:50%;display:grid;place-items:center;cursor:pointer}
+.ch input[type=checkbox]{border-radius:2px}
+.ch input::after{content:"";width:10px;height:10px;border-radius:inherit;background:var(--brass);scale:0;transition:scale .2s ease-out}
+.ch input[type=checkbox]::after{border-radius:0}
+.ch input:checked::after{scale:1}
+.ch input:focus-visible{outline:2px solid var(--blush);outline-offset:3px}
+.ch label:hover input{box-shadow:0 0 0 3px #e6b2742e}
+
+/* the House values */
+.vals{display:grid;column-gap:24px;margin-top:40px}
+.vals p{padding-block:15px 16px;border-top:1px solid #e6b27433;font:500 22px/28px var(--serif);font-variation-settings:'opsz' 11}
+.vals+.q{margin-top:16px}
+.vals span{display:block;margin-top:4px;font:400 16px/24px var(--sans);color:var(--soft)}
+
+/* photographs */
+.ph{display:grid;grid-template-columns:1fr 1fr;gap:16px 24px;margin-top:16px}
+.ph label{position:relative;display:grid;place-content:center;justify-items:center;aspect-ratio:3/4;border:1px solid var(--line);cursor:pointer;overflow:hidden;font-size:15px;line-height:20px;color:var(--soft);transition:border-color .3s,background-color .3s}
+.ph label:hover{border-color:var(--brass);background:#e6b2740f}
+.ph label:focus-within{outline:2px solid var(--blush);outline-offset:3px}
+.ph input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph label>span{display:grid;justify-items:center;row-gap:8px}
+.ph .plus{width:24px;height:24px;font-size:0;background:linear-gradient(var(--brass),var(--brass)) center/1px 16px no-repeat,linear-gradient(var(--brass),var(--brass)) center/16px 1px no-repeat}
+
+/* buttons */
+.nav{display:flex;align-items:center;gap:8px;margin-top:40px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:52px;padding:0 24px;border:1px solid var(--line);border-radius:26px;background:none;font-size:16px;line-height:24px;font-weight:500;letter-spacing:.02em;white-space:nowrap;cursor:pointer;transition:background-color .3s,border-color .3s}
+.btn:hover{background:#e6b2741f;border-color:var(--brass)}
+.btn:focus-visible{outline:2px solid var(--blush);outline-offset:3px}
+.btn.go{flex:1}
+.btn.back{border-color:transparent;color:var(--soft)}.btn.back:hover{background:none;color:var(--blush)}
+.btn .k{width:20px;height:20px;fill:none;stroke:var(--brass);stroke-width:1.5;stroke-linecap:round;transition:rotate .6s cubic-bezier(.3,1.4,.5,1)}
+.btn:hover .k,.btn:focus-visible .k{rotate:-90deg}
+.cover .btn{width:100%;margin-top:40px}
+.pv{margin-top:24px;font-size:14px;line-height:20px;color:#c9a096}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+
+
+/* v8: solid controls, one tight column */
+section{padding-top:16px}
+h1,h2{font-size:36px;line-height:44px}
+.intro,.note{margin-top:16px;font-size:16px;line-height:26px;max-width:none}
+.intro p+p{margin-top:12px}
+.q,.vals{margin-top:32px}
+.intro+.q,.note+.q,h2+.q,h2+.qs>.q:first-child{margin-top:24px}
+.q>label,.q>legend{font-size:17px;line-height:24px;max-width:none}
+.hint{margin-top:2px;max-width:none}
+.q>input,.q>textarea,.q>select{height:48px;margin-top:8px;padding:11px 14px;border:1px solid var(--edge);border-radius:4px;background-color:var(--fill);font-size:17px;line-height:24px}
+.q>textarea{height:auto;min-height:96px}
+.q>select{padding-right:44px;background-position:right 14px center}
+.q>input:hover,.q>textarea:hover,.q>select:hover{border-color:var(--brass)}
+.q>input:focus,.q>textarea:focus,.q>select:focus{border-color:var(--blush);box-shadow:0 0 0 1px var(--blush)}
+.q>[aria-invalid=true]{border-color:var(--err)}
+.err{margin-top:6px}
+.ch{gap:8px 16px;margin:8px 0 0}
+.ch.c3{gap:8px}
+.ch label{grid-template-columns:20px 1fr;column-gap:10px;min-height:48px;padding:11px 13px;border:1px solid var(--edge);border-radius:4px;background:var(--fill);font-size:15px;transition:border-color .3s,background-color .3s}
+.ch.c3 label{padding-inline:10px;column-gap:8px}
+.ch label:hover{border-color:var(--brass)}.ch label:hover input{box-shadow:none}
+.ch label:has(:checked){border-color:var(--brass);background:#e6b2741f}
+.ch label:has(:focus-visible){outline:2px solid var(--blush);outline-offset:2px}.ch input:focus-visible{outline:0}
+.vals{column-gap:16px}.vals p{padding-block:11px 12px;font-size:20px;line-height:26px}.vals span{margin-top:0}
+.vals+.q{margin-top:16px}
+.ph{gap:16px;margin-top:8px}
+.ph label{border-color:var(--edge);border-radius:4px;background:var(--fill)}
+.small{margin-top:12px;max-width:none}
+.nav{margin-top:48px}.btn{height:48px}
+.cover .btn{margin-top:48px}.cover .btn~.small{margin-top:24px}
+.pv{margin-top:24px}
+@media(min-width:720px){
+ .wrap{width:672px;margin-left:round(down,calc(50% - 336px),1px)}
+ .qs{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+ .qs>*{grid-column:1/-1}
+ .qs>.half{grid-column:auto;display:grid;grid-row:span 4;grid-template-rows:subgrid}
+ .half>label{grid-row:1}.half>.hint{grid-row:2}.half>input,.half>select{grid-row:3}.half>.err{grid-row:4}
+ h2+.qs>.half:first-child+.half{margin-top:24px}
+ .ch.c2{grid-template-columns:1fr 1fr}.ch.c2 label:last-child:nth-child(odd){grid-column:1/-1}
+ .ch.c4,.ph{grid-template-columns:repeat(4,1fr)}.ch.c4:not(:has(:nth-child(3))){grid-template-columns:1fr 1fr}
+ .ch.c3{gap:16px}.ch.c3 label{padding-inline:13px;column-gap:10px}
+ .vals{grid-template-columns:1fr 1fr}
+ .btn.go,.cover .btn{flex:none;width:328px}
+}
+@media(min-width:1024px){
+ .wrap{width:928px;margin-left:round(down,calc(50% - 464px),1px)}
+ .top{height:72px}
+ .lay{display:grid;grid-template-columns:200px 672px;column-gap:56px;padding-top:40px}
+ main{grid-column:2;grid-row:1}
+ section{padding-top:0}
+ h1,h2{font-size:44px;line-height:48px}
+ .cover>.pic,.done>.pic{display:none}
+ .step{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+ .side{display:block;grid-column:1;grid-row:1}
+ .side ol{list-style:none;padding:16px 0 0}
+ .side li{font-size:15px;line-height:36px;color:var(--soft);white-space:nowrap}
+ .side button{display:grid;grid-template-columns:12px 1fr;column-gap:12px;align-items:baseline;width:100%;height:36px;padding:0;border:0;border-radius:2px;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;transition:color .2s}
+ .side button:hover{color:var(--blush)}
+ .side button:focus-visible{outline:2px solid var(--blush);outline-offset:4px}
+ .side button:disabled{color:#a07f78;cursor:default}
+ .side button:disabled i{color:#a07f78}
+ .side li.now button{cursor:default}
+ .side li i{font:400 15px/36px var(--serif);color:var(--brass)}
+ .side li.now{color:#fff1e8;font-weight:500}
+ .side .pic{display:none}
+ .lay.solo .side ol{display:none}
+ .lay.solo .side .pic{display:block;width:232px;height:224px;margin:-8px 0 0 -16px}
+ .lay:not(.solo) .side{position:sticky;top:32px;align-self:start}
+}
+/* the name, and the star that whispers one */
+.row{display:grid;grid-template-columns:1fr 48px;gap:8px;margin-top:8px}
+.row input{width:100%;height:48px;padding:0 14px;border:1px solid var(--brass);border-radius:4px;background:var(--fill);font:400 22px/30px var(--serif);caret-color:var(--brass);transition:border-color .3s}
+.row input:focus{outline:0;border-color:var(--blush);box-shadow:0 0 0 1px var(--blush)}
+.row [aria-invalid=true]{border-color:var(--err)}
+#magic{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0;border:1px solid var(--brass);border-radius:4px;background:#e6b2741f;font-size:15px;line-height:24px;font-weight:500;white-space:nowrap;cursor:pointer;transition:background-color .3s}
+#magic:hover{background:#e6b27433}
+#magic span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.star{flex:none;width:20px;height:20px;fill:var(--brass);transition:rotate .7s cubic-bezier(.3,1.4,.5,1)}
+.hello{min-height:28px;margin-top:8px;font-size:15px;line-height:20px;color:var(--soft)}
+.hello span{display:block;padding-top:4px}
+.hello b{display:block;font:400 20px/28px var(--serif);color:var(--brass);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:hello .7s cubic-bezier(.2,.75,.2,1)}
+@keyframes hello{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+#styles{margin-top:16px;animation:unfold .5s cubic-bezier(.2,.75,.2,1)}
+#styles .hint{margin:0}
+.moods button{height:48px;padding:0 8px;border:1px solid var(--edge);border-radius:4px;background:var(--fill);font-size:15px;line-height:24px;cursor:pointer;transition:border-color .3s,background-color .3s}
+.moods button:hover{border-color:var(--brass)}
+.moods [aria-pressed=true]{border-color:var(--brass);background:#e6b2741f}
+#magic:focus-visible,.moods button:focus-visible,#wh-back:focus-visible{outline:2px solid var(--blush);outline-offset:2px}
+#wh-back{display:inline;padding:0;border:0;background:none;color:var(--brass);line-height:20px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media(max-width:719px){.hello{min-height:44px}#styles{margin-top:0}}
+@media(min-width:720px){
+ .row{grid-template-columns:1fr 156px;gap:16px}
+ #magic span{position:static;width:auto;height:auto;overflow:visible;clip-path:none}
+}
+/* date of birth: day, month, year */
+.lab{font-size:17px;line-height:24px;font-weight:500}
+.dob{display:grid;grid-template-columns:1fr 1fr 1.5fr;gap:8px;margin-top:8px}
+.dob input{width:100%;height:48px;padding:0 14px;border:1px solid var(--edge);border-radius:4px;background:var(--fill);font-size:17px;line-height:24px;transition:border-color .3s}
+.dob input::placeholder,.row input::placeholder{color:#a07f78;opacity:1}
+.row input:placeholder-shown{font:400 17px/24px var(--sans)}
+.dob input:hover{border-color:var(--brass)}
+.dob input:focus{outline:0;border-color:var(--blush);box-shadow:0 0 0 1px var(--blush)}
+.dob [aria-invalid=true]{border-color:var(--err)}
+@media(max-width:374px){.dob input{padding:0 9px}}
+@media(min-width:720px){.half>.lab{grid-row:1}.half>.dob{grid-row:3}}
+/* each answer as wide as its words, and every row filled edge to edge */
+.ch.pairs{display:flex;flex-wrap:wrap;gap:8px}.ch.pairs label{flex:1 0 auto;grid-template-columns:20px auto;justify-content:start;padding-inline:10px;column-gap:8px}
+/* a question that belongs to the answer above it */
+.sub{margin-top:24px;animation:unfold .5s cubic-bezier(.2,.75,.2,1)}
+/* the line under a limited answer: message on the left, count on the right */
+.under{display:flex;gap:16px;margin-top:6px}.under .err{margin:0}
+.count{margin-left:auto;flex:none;font-size:15px;line-height:20px;color:var(--soft);font-variant-numeric:tabular-nums}.count.over{color:var(--err)}
+/* pick-many answers: light tags that fill when chosen */
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.tags label{position:relative;display:flex;align-items:center;height:44px;padding:0 16px;border:1px solid var(--edge);border-radius:4px;font-size:16px;line-height:24px;cursor:pointer;transition:background-color .2s,border-color .2s,color .2s}
+.tags label[hidden]{display:none}
+.tags input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.tags label:hover{border-color:var(--brass)}
+.tags label:has(:checked){background:var(--brass);border-color:var(--brass);color:#12040a}
+.tags label:has(:focus-visible){outline:2px solid var(--blush);outline-offset:2px}
+@media(forced-colors:active){.tags label:has(:checked){outline:3px solid Highlight}}
+@media(max-width:429px){.tags label{padding:0 12px}}
+/* pick-one answers: the box itself is the answer, same look as the tags */
+.ch label:has([type=radio]){position:relative;display:flex;align-items:center;justify-content:center;min-height:44px;padding:9px 12px;background:none;font-size:16px;line-height:24px;text-align:center;transition:background-color .2s,border-color .2s,color .2s}
+.ch [type=radio]{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0}
+.ch label:has([type=radio]:checked){background:var(--brass);border-color:var(--brass);color:#12040a}
+@media(forced-colors:active){.ch label:has([type=radio]:checked){outline:3px solid Highlight}}
+/* photo slots: drop highlight, name tag, Replace / Remove */
+.slot{position:relative}
+.ph .slot label{width:100%;height:100%}
+.slot .empty{display:grid;justify-items:center;row-gap:8px}
+.slot .drop{position:absolute;inset:0;z-index:2;display:none;place-content:center;background:#e6b2742e;font-size:15px;line-height:20px;font-weight:500;color:var(--blush)}
+.slot.has .drop{background:#12040a99;text-shadow:0 1px 2px #12040a}
+.slot.over .empty{visibility:hidden}
+body.dragging .ph label{border-style:dashed;border-color:var(--brass)}
+.slot.over label{border-style:solid;border-color:var(--brass);box-shadow:inset 0 0 0 1px var(--brass);background:#e6b2741f}
+.slot.over .drop{display:grid}
+.slot.has .empty{display:none}
+.tag{position:absolute;top:8px;left:8px;z-index:3;display:none;padding:2px 8px;border-radius:4px;background:#12040ad9;font-size:13px;line-height:20px;color:var(--blush);pointer-events:none}
+.acts{position:absolute;left:8px;right:8px;bottom:8px;z-index:3;display:none;gap:8px}
+.slot.has .tag{display:block}.slot.has .acts{display:flex}
+.slot.over .tag,.slot.over .acts{display:none}
+.acts button{flex:1;height:40px;padding:0 8px;border:1px solid var(--edge);border-radius:4px;background:#12040ad9;font-size:14px;line-height:20px;font-weight:500;color:var(--blush);cursor:pointer;transition:border-color .2s}
+.acts button:hover{border-color:var(--brass)}
+.acts button:focus-visible{outline:2px solid var(--blush);outline-offset:2px}
+@media(hover:none){.can-drag{display:none}}
+@media(max-width:374px){.acts{flex-direction:column;gap:6px}.acts button{flex:none;height:36px}}
+.ph label:focus-within{outline:0}.ph label:has(:focus-visible){outline:2px solid var(--blush);outline-offset:3px}
+/* House Code: link in the agreement, and its dialog */
+.lnk{color:var(--blush);text-decoration:underline;text-decoration-color:var(--brass);text-underline-offset:3px;text-decoration-thickness:1px;border-radius:2px}
+.lnk:hover{text-decoration-thickness:2px}
+.lnk:focus-visible{outline:2px solid var(--blush);outline-offset:2px}
+.ch label:has(.lnk:focus-visible){outline:0}
+#code{width:min(640px,calc(100% - 48px));max-width:none;max-height:calc(100dvh - 64px);margin:auto;padding:0;border:1px solid var(--edge);border-radius:4px;background:#12040a;color:var(--blush);overflow:auto;overscroll-behavior:contain}
+#code::backdrop{background:#12040acc;backdrop-filter:none}
+#code[open]{animation:code-in .5s cubic-bezier(.2,.75,.2,1)}
+@keyframes code-in{from{opacity:0;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(0)}}
+html:has(#code[open]){overflow:hidden}
+.code-in{position:relative;padding:40px 40px 40px}
+#code h2{margin:0;padding-right:48px}
+.code-s{margin-top:8px;font-size:16px;line-height:24px;color:var(--soft)}
+.code{margin:32px 0 0;padding:0;list-style:none}
+.code li{display:grid;grid-template-columns:64px 1fr;padding-block:15px 16px;border-top:1px solid #e6b27433}
+.code i{font:500 20px/26px var(--serif);font-style:normal;font-variation-settings:'opsz' 11;color:var(--brass)}
+.code h3{margin:0;font:500 20px/26px var(--serif);font-variation-settings:'opsz' 11;color:var(--blush)}
+.code p{margin-top:4px;font-size:16px;line-height:24px;color:var(--soft);text-wrap:pretty}
+.code-ok{margin-top:48px}
+.x{position:absolute;top:24px;right:24px;width:48px;height:48px;border:0;border-radius:4px;background:none;cursor:pointer;
+ background:linear-gradient(var(--blush),var(--blush)) center/20px 1.5px no-repeat,linear-gradient(var(--blush),var(--blush)) center/1.5px 20px no-repeat;rotate:45deg}
+.x:hover{background-color:#f6d9cc14}
+.x:focus-visible{outline:2px solid var(--blush);outline-offset:0}
+@media(max-width:719px){
+ #code{width:100%;height:100%;max-height:none;border:0;border-radius:0}
+ .code-in{padding:24px 24px 40px}
+ .x{top:12px;right:12px}
+ .code li{grid-template-columns:56px 1fr;padding-block:11px 12px}
+ .code-ok{width:100%}
+}
+.code-end{margin-top:32px;font-size:16px;line-height:24px;color:var(--brass);min-height:24px}
+.code-end+.code-ok{margin-top:16px}
+/* opening page directions (preview only) */
+body:not([data-opt=now]) .v-now,body[data-opt=now] .v-new{display:none}
+body:not([data-opt=cards]) .v-cards,body:not([data-opt=steps]) .v-steps,body:not([data-opt=icons]) .v-icons{display:none}
+.cover .lead{font-size:19px;line-height:30px;color:var(--blush);max-width:56ch}
+.cover .v-icons .lead+p{margin-top:16px;max-width:56ch}
+.ico{display:block;width:32px;height:32px;fill:none;stroke:var(--brass);stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
+.cards,.steps,.tiles{margin:32px 0 0;padding:0;list-style:none;display:grid;gap:16px}
+.cards li,.steps li,.tiles li{border:1px solid var(--edge);border-radius:4px;background:var(--fill)}
+.cards{grid-template-columns:1fr 1fr}
+.cards li,.steps li{padding:24px}
+.cards h3,.steps h3{margin:16px 0 0;font:500 20px/26px var(--serif);font-variation-settings:'opsz' 11;color:var(--blush)}
+.cards p,.steps p{margin-top:4px;font-size:15px;line-height:22px;color:var(--soft);text-wrap:pretty}
+.steps{grid-template-columns:repeat(3,1fr)}
+.cover .aside{margin-top:16px;font-size:14px;line-height:20px;color:var(--soft)}
+.tiles{grid-template-columns:repeat(4,1fr);gap:12px}
+.tiles li{display:grid;justify-items:center;align-content:start;row-gap:12px;padding:20px 12px;text-align:center}
+.tiles span{font-size:15px;line-height:20px;color:var(--blush);text-wrap:balance}
+.optbar{position:fixed;right:24px;bottom:24px;z-index:20;display:none;align-items:center;gap:4px;padding:4px 4px 4px 12px;border:1px solid var(--edge);border-radius:4px;background:#12040af2}
+body:has(.cover.on) .optbar{display:flex}
+.optbar span{margin-right:8px;font-size:13px;line-height:20px;color:var(--soft)}
+.optbar button{min-width:44px;height:36px;padding:0 12px;border:0;border-radius:2px;background:none;font:500 14px/20px var(--sans);color:var(--blush);cursor:pointer}
+.optbar button:hover{background:#f6d9cc14}
+.optbar button[aria-pressed=true]{background:var(--brass);color:#12040a}
+.optbar button:focus-visible{outline:2px solid var(--blush);outline-offset:2px}
+@media(max-width:719px){
+ .cover .lead{font-size:18px;line-height:28px}
+ .cards,.steps{grid-template-columns:1fr;gap:12px}
+ .cards li,.steps li{display:grid;grid-template-columns:32px 1fr;column-gap:16px;align-items:start;padding:16px}
+ .cards h3,.steps h3{margin-top:2px;font-size:19px;line-height:26px}
+ .tiles{grid-template-columns:1fr 1fr}
+ .optbar{left:16px;right:16px;bottom:16px;justify-content:center}
+ body:has(.cover.on) main{padding-bottom:96px}}
+.cover h2.next-t{margin:48px 0 0;font:500 16px/24px var(--sans);color:var(--blush)}
+.cover .next-t+.steps{margin-top:16px}
+/* Refined opening */
+body:not([data-opt=ref]) .v-ref{display:none}
+body[data-opt=ref] .small.v-old{display:none}
+body[data-opt=ref] .cover .btn{margin-top:40px}
+body[data-opt=ref] .cover .btn~.small{margin-top:16px}
+.more{margin-top:64px}
+.glance{display:grid;grid-template-columns:1fr 1fr;column-gap:32px;row-gap:24px;margin:0;padding:0;list-style:none}
+.glance li,.path li{display:grid;align-content:start;row-gap:2px;padding-top:12px;border-top:1px solid #e6b27433}
+.glance b,.path b{font:500 18px/24px var(--serif);font-variation-settings:'opsz' 11;color:var(--blush)}
+.glance span,.path span{font-size:14px;line-height:20px;color:var(--soft);text-wrap:pretty}
+.cover h2.next-r{margin:40px 0 0;font:400 14px/20px var(--sans);color:var(--brass)}
+.path{display:grid;grid-template-columns:repeat(3,1fr);column-gap:32px;margin:12px 0 0;padding:0;list-style:none}
+.path i{font:500 14px/20px var(--serif);font-style:normal;font-variation-settings:'opsz' 11;color:var(--brass)}
+@media(max-width:719px){
+ .more{margin-top:48px}
+ .glance{grid-template-columns:1fr;row-gap:16px}
+ .path{grid-template-columns:1fr;row-gap:16px}
+ .path li{grid-template-columns:32px 1fr;column-gap:0}
+ .path li i{grid-row:1/3}
+ body[data-opt=ref] .cover>.pic{width:144px;height:140px;margin-bottom:8px}}
+/* Refined opening, pass two: the journey */
+.cover h2.next-r{margin:40px 0 0;font:500 13px/20px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--brass)}
+.journey{position:relative;display:grid;grid-template-columns:repeat(3,1fr);column-gap:24px;margin:16px 0 0;padding:0;list-style:none}
+.journey::before{content:"";position:absolute;left:0;right:0;top:4px;height:1px;background:linear-gradient(90deg,var(--brass) 0%,#e6b27480 55%,#e6b27400 100%);transform-origin:0 50%;animation:j-draw 1.6s cubic-bezier(.2,.75,.2,1) .2s both}
+.journey li{position:relative;display:grid;align-content:start;animation:j-in .9s cubic-bezier(.2,.75,.2,1) both}
+.journey li:nth-child(1){animation-delay:.25s}.journey li:nth-child(2){animation-delay:.65s}.journey li:nth-child(3){animation-delay:1.05s}
+.journey .node{display:block;width:9px;height:9px;border:1px solid var(--brass);background:#12040a;rotate:45deg}
+.journey .here .node{background:var(--brass);box-shadow:0 0 0 4px #e6b2741f,0 0 16px #e6b27499}
+.journey i{margin-top:20px;font:500 13px/16px var(--serif);font-style:normal;font-variation-settings:'opsz' 11;letter-spacing:.12em;color:var(--brass)}
+.journey b{margin-top:20px;font:500 20px/26px var(--serif);font-variation-settings:'opsz' 11;color:var(--blush)}
+.journey .d{margin-top:4px;font-size:14px;line-height:20px;color:var(--soft);text-wrap:pretty}
+@keyframes j-draw{from{scale:0 1}}
+@keyframes j-in{from{opacity:0;translate:0 6px}}
+body[data-opt=ref] .cover .btn{margin-top:48px}
+.more{margin-top:56px}
+@media(max-width:719px){
+ .cover h2.next-r{margin-top:32px}
+ .journey{column-gap:12px;margin-top:14px}
+ .journey i{margin-top:14px}
+ .journey{column-gap:16px}
+ .journey b{margin-top:14px;font-size:16px;line-height:22px}
+ .journey .d{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ body[data-opt=ref] .cover .btn{margin-top:32px}
+ body[data-opt=ref] .cover>.pic{width:112px;height:108px;margin-bottom:0}
+ .more{margin-top:48px}}
+@media(max-width:374px){.journey{column-gap:12px}.journey b{font-size:15px;line-height:20px}.cover .lead{font-size:17px;line-height:26px}}
+/* v62: points above the button, journey below */
+.v-ref .glance{margin-top:32px}
+.more>.next-r:first-child{margin-top:0}
+.more{margin-top:56px}
+@media(max-width:719px){
+ .v-ref .glance{grid-template-columns:1fr 1fr;column-gap:16px;row-gap:12px;margin-top:24px}
+ body[data-opt=ref] .cover .btn{margin-top:28px}
+ .v-ref .glance b{font-size:17px;line-height:22px}
+ .v-ref .glance span{font-size:13px;line-height:18px}
+ .more{margin-top:48px}}
+.note+.qs>.q:first-child{margin-top:32px}
+/* v64: one agreement box, lighter values */
+.ch.agree{display:block;margin-top:8px;border:1px solid var(--edge);border-radius:4px;background:var(--fill)}
+.ch.agree label{min-height:56px;padding:16px 20px;border:0;border-radius:0;background:none;font-size:16px;line-height:24px;transition:background-color .2s}
+.ch.agree label+label{border-top:1px solid #e6b27426}
+.ch.agree label:hover{background:#f6d9cc08}
+.ch.agree label:has(:checked){background:none}
+.ch.agree label:has(:focus-visible){outline:2px solid var(--blush);outline-offset:-2px}
+.ch.agree label:first-child{border-radius:4px 4px 0 0}
+.agree-foot{padding:12px 20px 14px 52px;border-top:1px solid #e6b27426;font-size:14px;line-height:20px;color:var(--soft)}
+.vals p{padding-block:12px 16px;font-size:18px;line-height:24px}
+.vals span{margin-top:2px;font-size:14px;line-height:20px}
+.vals+.q{margin-top:16px}
+@media(max-width:719px){
+ .ch.agree label{padding:14px 16px}
+ .agree-foot{padding:12px 16px 14px 46px}
+ .vals p{padding-block:10px 12px;font-size:17px;line-height:22px}}
+/* v65: one rhythm for every chapter */
+.q,.vals{margin-top:48px}
+h2+.note,h2+.qs>.note:first-child{margin-top:16px}
+h2+.q,h2+.qs>.q:first-child,h2+.qs>.vals:first-child{margin-top:40px}
+.note+.q,.note+.qs>.q:first-child,.qs>.note+.q{margin-top:40px}
+.q.name+.q,.q.name+.q+.q{margin-top:40px}
+.vals+.q{margin-top:32px}
+.q>label,.q>legend,.lab{font-size:17px;line-height:24px;font-weight:500}
+.hint{margin-top:4px;font-size:15px;line-height:22px;max-width:64ch}
+.q>input,.q>textarea,.q>select,.row,.dob,.ch,.tags{margin-top:12px}
+.ch.agree{margin-top:0}
+.ch label,.tags label{font-size:16px;line-height:24px}
+.under{margin-top:8px}.err{margin-top:8px}
+.ph{margin-top:16px}
+.ph~.small{margin-top:16px}.ph~.small~.small{margin-top:4px}
+.agree~.small{margin-top:16px}
+.nav{margin-top:56px}
+.pv{margin-top:32px}
+@media(min-width:720px){h2+.qs>.half:first-child+.half{margin-top:40px}}
+@media(max-width:719px){
+ .q,.vals{margin-top:40px}
+ h2+.q,h2+.qs>.q:first-child,h2+.qs>.vals:first-child,.note+.q,.note+.qs>.q:first-child,.qs>.note+.q,.q.name+.q,.q.name+.q+.q{margin-top:32px}
+ .vals+.q{margin-top:24px}
+ .nav{margin-top:48px}
+ .pv{margin-top:24px}}
+/* v67: photo actions as icons */
+.acts{left:auto;right:8px;top:auto;bottom:8px;gap:8px;flex-direction:row}
+.acts button{flex:none;display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid #e6b27466;border-radius:50%;background:#12040acc;color:var(--blush);transition:border-color .2s,background-color .2s,color .2s}
+.acts button:hover{border-color:var(--brass);background:#12040af2;color:var(--brass)}
+.acts button.del:hover{color:var(--err)}
+.acts svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.acts button:focus-visible{outline:2px solid var(--blush);outline-offset:2px}
+@media(max-width:374px){.acts{flex-direction:row;gap:6px;right:6px;bottom:6px}.acts button{width:36px;height:36px}}
+/* v70: readable values */
+.vals{column-gap:32px}
+.vals p{padding-block:16px 20px;border-top-color:#e6b2744d;font:500 18px/26px var(--sans);font-variation-settings:normal;letter-spacing:0;color:var(--blush)}
+.vals span{margin-top:2px;font:400 16px/24px var(--sans);color:var(--soft)}
+@media(max-width:719px){.vals p{padding-block:14px 16px;font-size:17px;line-height:24px}}
+/* v71: readable House Code */
+.code li{grid-template-columns:56px 1fr;padding-block:20px 24px;border-top-color:#e6b2744d}
+.code i{font:500 14px/26px var(--sans);font-variation-settings:normal;letter-spacing:.08em;color:var(--brass)}
+.code h3{font:500 18px/26px var(--sans);font-variation-settings:normal;letter-spacing:0;color:var(--blush)}
+.code p{margin-top:4px;font-size:16px;line-height:24px}
+@media(max-width:719px){.code li{grid-template-columns:44px 1fr;padding-block:16px 20px}.code h3{font-size:17px;line-height:24px}.code i{line-height:24px}}
+/* v72: Bodoni only for titles */
+.glance b,.path b{font:500 17px/24px var(--sans);font-variation-settings:normal;color:var(--blush)}
+.journey b{font:500 18px/26px var(--sans);font-variation-settings:normal;color:var(--blush)}
+.cards h3,.steps h3{font:500 18px/26px var(--sans);font-variation-settings:normal}
+.side li i{font:500 13px/36px var(--sans);font-style:normal;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.row input{font:500 18px/24px var(--sans);letter-spacing:0}
+.hello b{font:500 18px/28px var(--sans)}
+@media(max-width:719px){
+ .v-ref .glance b{font-size:16px;line-height:22px}
+ .journey b{font-size:15px;line-height:22px}
+ .cards h3,.steps h3{font-size:17px;line-height:26px}}
+@media(max-width:374px){.journey b{font-size:14px;line-height:20px}}
+/* v73: the greeting at hint scale */
+.hello b{font:500 15px/22px var(--sans)}
+@media(min-width:720px){.hello b{font-size:16px;line-height:24px}}
+/* v74: header back arrow, phones and tablets */
+.top b{margin-right:auto}
+.hb{display:grid;place-items:center;flex:none;width:44px;height:44px;margin:0 2px 0 -13px;padding:0;border:0;border-radius:4px;background:none;color:var(--blush);cursor:pointer;transition:color .2s}
+.hb svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.hb:hover{color:var(--brass)}
+.hb:focus-visible{outline:2px solid var(--blush);outline-offset:-2px}
+@media(min-width:1024px){.hb{display:none!important}}
+/* v75: tighter options on phones */
+@media(max-width:719px){
+ .tags{gap:6px}
+ .tags label{padding:0 10px;font-size:15px;line-height:22px}
+ .ch label,.ch label:has([type=radio]){font-size:15px;line-height:22px}
+ .ch label:has([type=radio]){padding-inline:8px}
+ .ch.pairs label{padding-inline:10px}}
+@media(max-width:374px){.tags label{padding:0 9px}}
+/* v76: capsules for what you tap */
+.tags label,.ch:not(.agree) label,.moods button,#magic{border-radius:999px}
+.tags label{padding:0 18px}
+.ch:not(.agree) label:has([type=radio]){padding-inline:14px}
+.ch.pairs label{padding-inline:16px}
+.tags label:has(:focus-visible),.ch:not(.agree) label:has(:focus-visible){outline-offset:3px}
+@media(max-width:719px){
+ .tags label{padding:0 11px}
+ .ch:not(.agree) label:has([type=radio]){padding-inline:10px}
+ .ch.pairs label{padding-inline:12px}}
+@media(max-width:374px){.tags label{padding:0 10px}}
+/* v77: smaller tags from 720px */
+@media(min-width:720px){.tags label{height:40px;padding:0 16px;font-size:15px;line-height:22px}}
+/* v78: the last pair of drawn-to answers on its own line */
+.tags-end{display:flex;flex-wrap:wrap;gap:inherit;flex-basis:100%}
+/* v79: tighter capsules on phones */
+@media(max-width:719px){
+ .tags label{height:40px}
+ .ch:not(.agree) label,.ch:not(.agree) label:has([type=radio]){min-height:40px;padding-block:8px}
+ .moods button{height:40px}}
+/* v80: removal note outside the box */
+.ch.agree~.agree-note{margin-top:16px}
+.ch.agree~.agree-note+.small{margin-top:4px}
+/* v82: subtle selected state */
+.tags label:has(:checked),.ch:not(.agree) label:has([type=radio]:checked),.moods [aria-pressed=true]{
+ background:#e6b27429;border-color:var(--brass);box-shadow:inset 0 0 0 1px var(--brass);color:var(--blush)}
+.tags label:has(:checked):hover,.ch:not(.agree) label:has([type=radio]:checked):hover{background:#e6b27433}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><button class="hb" type="button" id="hback" aria-label="Back" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5"/></svg></button><b>The Dollhouse</b><span class="save" id="save" role="status">Answers saved</span></header>
+<div class="prog" aria-hidden="true"><i id="bar"></i></div>
+<div class="lay solo" id="lay">
+<aside class="side"><div class="pic" aria-hidden="true"><img src="keyhole.jpg" alt=""></div><nav aria-label="Chapters of your request"><ol><li><button type="button" data-go="1" disabled><i aria-hidden="true">1</i>Your nickname</button></li><li><button type="button" data-go="2" disabled><i aria-hidden="true">2</i>How we will find you</button></li><li><button type="button" data-go="3" disabled><i aria-hidden="true">3</i>Someone by your side</button></li><li><button type="button" data-go="4" disabled><i aria-hidden="true">4</i>About you</button></li><li><button type="button" data-go="5" disabled><i aria-hidden="true">5</i>What draws you</button></li><li><button type="button" data-go="6" disabled><i aria-hidden="true">6</i>The House values</button></li><li><button type="button" data-go="7" disabled><i aria-hidden="true">7</i>Photographs</button></li><li><button type="button" data-go="8" disabled><i aria-hidden="true">8</i>Your agreement</button></li></ol></nav></aside>
+<main>
+<p class="step" id="step" aria-live="polite"></p>
+<form id="f" novalidate>
+<section class="cover on" data-ch="0">
+<div class="pic" aria-hidden="true"><img src="keyhole.jpg" alt=""></div>
+<div>
+<h1 tabindex="-1">Request to join.</h1>
+<div class="intro v-ref"><p class="lead">The Dollhouse is a private community for open-minded, curious people who want to explore intimate connections in a private, safe setting.</p><ul class="glance"><li><b>Private</b><span>Seen only by Madame D. and her Doll-keeper.</span></li><li><b>Hand-picked</b><span>Each member is chosen as a match for the community.</span></li><li><b>Personal</b><span>One request each. Couples can name each other.</span></li><li><b>Balanced</b><span>The House keeps a balance of genders.</span></li></ul></div><div class="intro v-now">
+<p>The Dollhouse is a private community for open-minded, curious people who want to explore intimate connections in a private and safe setting.</p>
+<p>Every member of the House is chosen with care, to protect the discretion and privacy of everyone in it.</p>
+<p>This questionnaire is the first step. If there is an initial match, we will invite you to a personal interview. A request does not promise entrance. We appreciate honest, natural answers.</p>
+<p>What you share is seen only by Madame D. and her Doll-keeper, and is never used anywhere else.</p>
+<p>The House keeps a balance of genders.</p>
+<p><strong>Every request is personal: each person fills in their own.</strong></p>
+</div><div class="intro v-cards"><p class="lead">The Dollhouse is a private community for open-minded, curious people who want to explore intimate connections in a private, safe setting.</p><ul class="cards"><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="10" r="2.5"/><path d="M11 12.3 10.2 16.5h3.6L13 12.3"/></svg><div><h3>Private</h3><p>Seen only by Madame D. and her Doll-keeper. Never used anywhere else.</p></div></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="12" r="4"/><path d="M11.5 12H21M18 12v3.2M15 12v2.4"/></svg><div><h3>Hand-picked</h3><p>Every member is chosen by hand, as a match for the community and its discretion.</p></div></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg><div><h3>Personal</h3><p>Each person sends their own request. Coming as a couple? You can name each other in the form.</p></div></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M8 19.5h8M5 7h14"/><path d="M5 7 2.5 12.5a2.5 2.5 0 0 0 5 0zM19 7l-2.5 5.5a2.5 2.5 0 0 0 5 0z"/></svg><div><h3>Balanced</h3><p>The House keeps a balance of genders.</p></div></li></ul><h2 class="next-t">What happens next</h2><ol class="steps"><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5 5.5 15 16 4.5l3.5 3.5L9 18.5z"/><path d="M14 6.5l3.5 3.5"/></svg><div><h3>Your request</h3><p>This questionnaire. Honest, natural answers are welcome.</p></div></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11v8H9l-5 3.5z"/><path d="M15 9h5v8.5L16 15h-5v-2"/></svg><div><h3>An interview</h3><p>If there is a match, we will invite you to a personal interview.</p></div></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1"/><path d="M3.5 7 12 13l8.5-6"/></svg><div><h3>An answer</h3><p>Everyone receives one, within two weeks.</p></div></li></ol></div><div class="intro v-steps"><p class="lead">The Dollhouse is a private community for open-minded, curious people who want to explore intimate connections in a private, safe setting.</p><ol class="steps"><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5 5.5 15 16 4.5l3.5 3.5L9 18.5z"/><path d="M14 6.5l3.5 3.5"/></svg><div><h3>Your request</h3><p>This questionnaire. Honest, natural answers are welcome.</p></div></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11v8H9l-5 3.5z"/><path d="M15 9h5v8.5L16 15h-5v-2"/></svg><div><h3>An interview</h3><p>If there is a match, we will invite you to a personal interview.</p></div></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1"/><path d="M3.5 7 12 13l8.5-6"/></svg><div><h3>An answer</h3><p>Everyone receives one, within two weeks.</p></div></li></ol><p class="aside">Seen only by Madame D. and her Doll-keeper · One request per person · The House keeps a balance of genders.</p></div><div class="intro v-icons"><p class="lead">The Dollhouse is a private community for open-minded, curious people who want to explore intimate connections in a private, safe setting.</p><p>This questionnaire is the first step. If there is a match, we will invite you to a personal interview.</p><ul class="tiles"><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="10" r="2.5"/><path d="M11 12.3 10.2 16.5h3.6L13 12.3"/></svg><span>Seen only by Madame D.</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="12" r="4"/><path d="M11.5 12H21M18 12v3.2M15 12v2.4"/></svg><span>Hand-picked for the community</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg><span>One request per person</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M8 19.5h8M5 7h14"/><path d="M5 7 2.5 12.5a2.5 2.5 0 0 0 5 0zM19 7l-2.5 5.5a2.5 2.5 0 0 0 5 0z"/></svg><span>A balance of genders</span></li></ul></div>
+<button class="btn" type="button" data-next><svg class="k" viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.5" cy="12" r="4"/><path d="M11.5 12H21M18 12v3.2M15 12v2.4"/></svg><span id="start-t">Begin</span></button>
+<p class="small v-now">Your answers are saved on this device as you go. Return through the link in your email, and finish whenever it suits you.</p><p class="small v-new v-old">Your answers are saved as you go. Finish whenever it suits you.</p><div class="more v-ref"><h2 class="next-r">What happens next</h2><ol class="journey"><li class="here"><span class="node" aria-hidden="true"></span><b>Your request</b><span class="d">This questionnaire. <span class="sr">You are here.</span></span></li><li><span class="node" aria-hidden="true"></span><b>An interview</b><span class="d">If there is a match.</span></li><li><span class="node" aria-hidden="true"></span><b>An answer</b><span class="d">For everyone, within two weeks.</span></li></ol></div>
+</div>
+</section>
+
+<section data-ch="1" data-title="Your nickname">
+<h2 tabindex="-1">And you are…</h2>
+<p class="note">Your answers are saved as you go, so you can finish whenever it suits you.</p>
+<div class="qs">
+<fieldset class="q" aria-describedby="gender-e"><legend>How do you define your gender?</legend><div class="ch c3"><label><input type="radio" name="gender" value="Woman" required>Woman</label><label><input type="radio" name="gender" value="Man">Man</label><label><input type="radio" name="gender" value="Other">Other</label></div><p class="err" id="gender-e"></p></fieldset>
+<div class="q sub" data-if="gender=Other" hidden><label for="own">How do you go by?</label><p class="hint" id="own-h">In your own words.</p><input id="own" name="own" type="text" required maxlength="40" aria-describedby="own-h own-e" autocomplete="off"><p class="err" id="own-e"></p></div>
+<div class="q name"><label for="nick">Your name in the House</label><p class="hint" id="nick-h">Leave your real name at the door. This nickname is the only name everyone inside will know you by, and once given, it can never be changed.</p><div class="row"><input id="nick" name="nick" type="text" placeholder="e.g. Velvet" required maxlength="20" aria-describedby="nick-h nick-e" autocomplete="off" autocapitalize="words" spellcheck="false"><button type="button" id="magic" aria-expanded="false" aria-controls="styles" aria-describedby="nick-i"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3c.9 5.6 2.9 7.6 8.500 8.500-5.600.9-7.600 2.900-8.500 8.500-.9-5.600-2.900-7.600-8.500-8.500C8.100 10.600 10.100 8.600 11 3z"/><path d="M19.500 2.500c.3 1.700.8 2.200 2.500 2.500-1.700.3-2.200.8-2.500 2.500-.3-1.700-.8-2.200-2.500-2.500 1.700-.3 2.200-.8 2.500-2.500z"/></svg><span>Inspire me</span></button></div><p class="hello"><span id="nick-i">No name in mind? Tap the star, and the House will whisper one.</span><b id="nick-g" aria-hidden="true" hidden></b></p><p class="err" id="nick-e"></p><div id="styles" role="group" aria-labelledby="wh-t" hidden><p class="hint"><span id="wh-t">Want more of a certain style?</span> <button type="button" id="wh-back" hidden></button></p><div class="ch c4 moods"><button type="button" data-mood="Mysterious" aria-pressed="false">Mysterious</button><button type="button" data-mood="Playful" aria-pressed="false">Playful</button><button type="button" data-mood="Dangerous" aria-pressed="false">Dangerous</button><button type="button" data-mood="Regal" aria-pressed="false">Regal</button></div></div><p class="sr" role="status" id="wh-s"></p></div>
+<div class="q half" id="dob" role="group" aria-labelledby="dob-l"><p class="lab" id="dob-l">Your date of birth</p><p class="hint" id="dob-h">Verified with your ID if an interview is set.</p><div class="dob"><input id="dob-d" name="dob-d" type="text" required maxlength="2" inputmode="numeric" autocomplete="bday-day" placeholder="Day" aria-label="Day" aria-describedby="dob-h dob-e"><input id="dob-m" name="dob-m" type="text" required maxlength="2" inputmode="numeric" autocomplete="bday-month" placeholder="Month" aria-label="Month" aria-describedby="dob-h dob-e"><input id="dob-y" name="dob-y" type="text" required maxlength="4" inputmode="numeric" autocomplete="bday-year" placeholder="Year" aria-label="Year" aria-describedby="dob-h dob-e"></div><p class="err" id="dob-e"></p></div>
+<div class="q half"><label for="area">Where do you live?</label><p class="hint" id="area-h">Optional.</p><select id="area" aria-describedby="area-h" name="area"><option value="">Choose an area</option><option>North</option><option>Haifa area</option><option>Sharon</option><option>Tel Aviv area</option><option>Center and Shfela</option><option>Jerusalem area</option><option>South</option></select></div>
+</div>
+</section>
+
+<section data-ch="2" data-title="How we will find you">
+<h2 tabindex="-1">How we will find you.</h2>
+<div class="qs">
+<div class="q half"><label for="email">Your email</label><p class="hint" id="email-h">To arrange the next conversation.</p><input id="email" name="email" type="email" required aria-describedby="email-h email-e" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false"><p class="err" id="email-e"></p></div>
+<div class="q half"><label for="phone">Your phone number</label><p class="hint" id="phone-h">For your interview and the Telegram group.</p><input id="phone" name="phone" type="tel" required aria-describedby="phone-h phone-e" inputmode="tel" autocomplete="tel"><p class="err" id="phone-e"></p></div>
+<div class="q half"><label for="tg">Telegram username</label><p class="hint" id="tg-h">Optional. If it differs from your phone.</p><input id="tg" name="tg" type="text" aria-describedby="tg-h" autocapitalize="off" spellcheck="false"></div>
+<div class="q half"><label for="social">A link to a social profile</label><p class="hint" id="social-h">Optional, but it can help your request.</p><input id="social" name="social" type="url" aria-describedby="social-h" inputmode="url" autocapitalize="off" spellcheck="false"></div>
+</div>
+</section>
+
+<section data-ch="3" data-title="Someone by your side">
+<h2 tabindex="-1">Someone by your side.</h2>
+<div class="qs">
+<p class="note">Every request is personal. If there is someone you would like to join with, they fill in a questionnaire of their own, and we connect the two by email.</p>
+<fieldset class="q" aria-describedby="with-e"><legend>Is there someone you would like to join with?</legend><div class="ch c4"><label><input type="radio" name="with" value="Yes" required>Yes</label><label><input type="radio" name="with" value="No">No</label></div><p class="err" id="with-e"></p></fieldset>
+<div class="q" data-if="with=Yes" hidden><label for="w-email">Their email</label><p class="hint" id="w-email-h">The one they will use for their own request, so we can connect the two.</p><input id="w-email" name="w-email" type="email" required aria-describedby="w-email-h w-email-e" inputmode="email" autocapitalize="off" spellcheck="false"><p class="err" id="w-email-e"></p></div>
+<fieldset class="q" data-if="with=Yes" hidden aria-describedby="w-who-e"><legend>Who are they to you?</legend><div class="ch pairs"><label><input type="radio" name="w-who" value="My life partner" required>My life partner</label><label><input type="radio" name="w-who" value="Play partner">Play partner</label><label><input type="radio" name="w-who" value="A lover">A lover</label><label><input type="radio" name="w-who" value="A friend">A friend</label><label><input type="radio" name="w-who" value="Other">Other</label></div><p class="err" id="w-who-e"></p></fieldset>
+<div class="q sub" data-if="with=Yes&amp;w-who=Other" hidden><label for="w-own">What are they to you?</label><p class="hint" id="w-own-h">In your own words.</p><input id="w-own" name="w-own" type="text" required maxlength="40" aria-describedby="w-own-h w-own-e" autocomplete="off"><p class="err" id="w-own-e"></p></div>
+</div>
+</section>
+
+<section data-ch="4" data-title="About you">
+<h2 tabindex="-1">About you.</h2>
+<div class="qs">
+<div class="q "><label for="about">Tell us a little about yourself, and what brings you to The&nbsp;Dollhouse.</label><p class="hint" id="about-h">Between 100 and 600 characters.</p><textarea id="about" name="about" required data-min="100" data-max="600" aria-describedby="about-h about-e"></textarea><div class="under"><p class="err" id="about-e"></p><p class="count" id="about-c">0 / 600</p></div></div>
+<div class="q "><label for="past">Have you been part of a similar community, or had relevant experiences you would like to tell us about?</label><p class="hint" id="past-h">Between 20 and 600 characters. If this is your first time, simply say so.</p><textarea id="past" name="past" required data-min="20" data-max="600" aria-describedby="past-h past-e"></textarea><div class="under"><p class="err" id="past-e"></p><p class="count" id="past-c">0 / 600</p></div></div>
+</div>
+</section>
+<section data-ch="5" data-title="What draws you">
+<h2 tabindex="-1">What draws you.</h2>
+<div class="qs">
+<fieldset class="q" aria-describedby="conn-h conn-e"><legend>What are you most drawn to?</legend><p class="hint" id="conn-h">Tap all that apply.</p><div class="tags"><label data-if="with=Yes" hidden><input type="checkbox" name="conn" value="The person by my side">The person by my side</label><label><input type="checkbox" name="conn" value="Couples" data-group-required>Couples</label><label><input type="checkbox" name="conn" value="Individuals">Individuals</label><label><input type="checkbox" name="conn" value="Groups">Groups</label><span class="tags-end"><label><input type="checkbox" name="conn" value="Still discovering">Still discovering</label><label><input type="checkbox" name="conn" value="Other">Other</label></span></div><p class="err" id="conn-e"></p></fieldset>
+<fieldset class="q" aria-describedby="content-h"><legend>What would you like to find in the virtual space group?</legend><p class="hint" id="content-h">Optional. Tap all that apply.</p><div class="tags"><label><input type="checkbox" name="content" value="Open chat">Open chat</label><label><input type="checkbox" name="content" value="Topics by Madame D.">Topics by Madame D.</label><label><input type="checkbox" name="content" value="New member introductions">New member introductions</label><label><input type="checkbox" name="content" value="Private messages only">Private messages only</label><label><input type="checkbox" name="content" value="Other">Other</label></div></fieldset>
+<div class="q sub" data-if="content=Other" hidden><label for="content-own">What else would you like to find there?</label><p class="hint" id="content-own-h">In your own words. You can add more than one idea.</p><input id="content-own" name="content-own" type="text" required maxlength="120" aria-describedby="content-own-h content-own-e" autocomplete="off"><p class="err" id="content-own-e"></p></div>
+<fieldset class="q" aria-describedby="events-h"><legend>What do you hope to find at our quarterly events?</legend><p class="hint" id="events-h">Optional. Tap all that apply.</p><div class="tags"><label><input type="checkbox" name="events" value="Cocktails">Cocktails</label><label><input type="checkbox" name="events" value="Friends">Friends</label><label><input type="checkbox" name="events" value="Masks and mystery">Masks and mystery</label><label><input type="checkbox" name="events" value="Playful games">Playful games</label><label><input type="checkbox" name="events" value="Art and performance">Art and performance</label><label><input type="checkbox" name="events" value="Workshops">Workshops</label><label><input type="checkbox" name="events" value="Experimental space">Experimental space</label><label><input type="checkbox" name="events" value="Intimate dinners">Intimate dinners</label><label><input type="checkbox" name="events" value="The intimate hours">The intimate hours</label><label><input type="checkbox" name="events" value="Relationships">Relationships</label><label><input type="checkbox" name="events" value="Group intimacy">Group intimacy</label><label><input type="checkbox" name="events" value="Other">Other</label></div></fieldset>
+</div>
+</section>
+
+<section data-ch="6" data-title="The House values">
+<h2 tabindex="-1">The House values.</h2>
+<div class="qs">
+<fieldset class="q" aria-describedby="warn-e"><legend>Have you ever been warned, involved in a report of an incident, or asked to leave a similar community?</legend><div class="ch c4"><label><input type="radio" name="warn" value="Yes" required>Yes</label><label><input type="radio" name="warn" value="No">No</label></div><p class="err" id="warn-e"></p></fieldset>
+<div class="q " data-if="warn=Yes" hidden><label for="warn-d">Please tell us about the circumstances and context.</label><p class="hint" id="warn-d-h">Between 50 and 600 characters.</p><textarea id="warn-d" name="warn-d" required data-min="50" data-max="600" aria-describedby="warn-d-h warn-d-e"></textarea><div class="under"><p class="err" id="warn-d-e"></p><p class="count" id="warn-d-c">0 / 600</p></div></div>
+<div class="q "><label for="comfort">What would help you feel comfortable in the House, and how do you see your responsibility towards the other members?</label><p class="hint" id="comfort-h">Between 100 and 600 characters.</p><textarea id="comfort" name="comfort" required data-min="100" data-max="600" aria-describedby="comfort-h comfort-e"></textarea><div class="under"><p class="err" id="comfort-e"></p><p class="count" id="comfort-c">0 / 600</p></div></div>
+<div class="q "><label for="bounds">Are there boundaries, preferences or anything else we should know?</label><p class="hint" id="bounds-h">Optional, up to 600 characters. Share only what you are comfortable sharing.</p><textarea id="bounds" name="bounds" data-max="600" aria-describedby="bounds-h bounds-e"></textarea><div class="under"><p class="err" id="bounds-e"></p><p class="count" id="bounds-c">0 / 600</p></div></div>
+<div class="q "><label for="more">Is there anything else you would like to share?</label><p class="hint" id="more-h">Optional, up to 600 characters.</p><textarea id="more" name="more" data-max="600" aria-describedby="more-h more-e"></textarea><div class="under"><p class="err" id="more-e"></p><p class="count" id="more-c">0 / 600</p></div></div>
+</div>
+</section>
+
+<section data-ch="7" data-title="Photographs">
+<h2 tabindex="-1">Your photographs.</h2>
+<div class="qs">
+<fieldset class="q" aria-describedby="ph-h"><legend>Please add 4 photographs</legend><p class="hint" id="ph-h">At least one clear photo of your face, at least one full-body photo, and two more of your choice. At this stage they are seen only by Madame D. and her Doll-keeper.</p><div class="ph"><div class="slot" data-name="Face"><label><input type="file" accept="image/jpeg,image/png" name="ph1" aria-label="Photo 1: Face" aria-describedby="ph-h ph-n ph-e"><span class="empty"><span class="plus" aria-hidden="true">+</span>Face</span><span class="drop" aria-hidden="true"></span></label><span class="tag" aria-hidden="true">Face</span><div class="acts"><button type="button" class="del" aria-label="Remove photo 1: Face" title="Remove"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.5h15"/><path d="M9.5 6.5V4.5h5v2"/><path d="M6.5 6.5l.9 12.1a1.5 1.5 0 0 0 1.5 1.4h6.2a1.5 1.5 0 0 0 1.5-1.4l.9-12.1"/><path d="M10.25 10.5v6M13.75 10.5v6"/></svg></button></div></div><div class="slot" data-name="Full body"><label><input type="file" accept="image/jpeg,image/png" name="ph2" aria-label="Photo 2: Full body" aria-describedby="ph-h ph-n ph-e"><span class="empty"><span class="plus" aria-hidden="true">+</span>Full body</span><span class="drop" aria-hidden="true"></span></label><span class="tag" aria-hidden="true">Full body</span><div class="acts"><button type="button" class="del" aria-label="Remove photo 2: Full body" title="Remove"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.5h15"/><path d="M9.5 6.5V4.5h5v2"/><path d="M6.5 6.5l.9 12.1a1.5 1.5 0 0 0 1.5 1.4h6.2a1.5 1.5 0 0 0 1.5-1.4l.9-12.1"/><path d="M10.25 10.5v6M13.75 10.5v6"/></svg></button></div></div><div class="slot" data-name="Your choice"><label><input type="file" accept="image/jpeg,image/png" name="ph3" aria-label="Photo 3: Your choice" aria-describedby="ph-h ph-n ph-e"><span class="empty"><span class="plus" aria-hidden="true">+</span>Your choice</span><span class="drop" aria-hidden="true"></span></label><span class="tag" aria-hidden="true">Your choice</span><div class="acts"><button type="button" class="del" aria-label="Remove photo 3: Your choice" title="Remove"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.5h15"/><path d="M9.5 6.5V4.5h5v2"/><path d="M6.5 6.5l.9 12.1a1.5 1.5 0 0 0 1.5 1.4h6.2a1.5 1.5 0 0 0 1.5-1.4l.9-12.1"/><path d="M10.25 10.5v6M13.75 10.5v6"/></svg></button></div></div><div class="slot" data-name="Your choice"><label><input type="file" accept="image/jpeg,image/png" name="ph4" aria-label="Photo 4: Your choice" aria-describedby="ph-h ph-n ph-e"><span class="empty"><span class="plus" aria-hidden="true">+</span>Your choice</span><span class="drop" aria-hidden="true"></span></label><span class="tag" aria-hidden="true">Your choice</span><div class="acts"><button type="button" class="del" aria-label="Remove photo 4: Your choice" title="Remove"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.5h15"/><path d="M9.5 6.5V4.5h5v2"/><path d="M6.5 6.5l.9 12.1a1.5 1.5 0 0 0 1.5 1.4h6.2a1.5 1.5 0 0 0 1.5-1.4l.9-12.1"/><path d="M10.25 10.5v6M13.75 10.5v6"/></svg></button></div></div></div><p class="small" id="ph-n">JPEG or PNG, up to 3 MB each.<span class="can-drag"> You can drag photos straight into the frames.</span></p><p class="err" id="ph-e" aria-live="polite"></p><p class="small">In this preview you can continue without photos. They are not saved or sent.</p></fieldset>
+</div>
+</section>
+
+<section data-ch="8" data-title="Your agreement">
+<h2 tabindex="-1">Your agreement.</h2>
+<div class="qs">
+<div class="vals"><p>Curiosity is welcome.<span>Entitlement is not.</span></p><p>A no is enough.<span>It needs no explanation.</span></p><p>Elegance is a behaviour.<span>Not just a dress code.</span></p><p>What happens here<span>stays here.</span></p></div>
+<fieldset class="q" aria-describedby="ok-e"><legend class="sr">Your agreement</legend><div class="ch agree"><label><input type="checkbox" name="ok1" required>I commit to respecting privacy, discretion, boundaries and consent.</label><label><input type="checkbox" name="ok2" required aria-disabled="true" aria-describedby="ok2-h"><span><a href="#code" class="lnk" aria-haspopup="dialog">I have read</a> and accept the House rules.<span class="sr" id="ok2-h"> To tick this box, open the House Code and read it to the end.</span></span></label><label><input type="checkbox" name="ok3" required>I understand that I can reapply after a six-month cooling period.</label></div><p class="err" id="ok-e"></p><p class="small agree-note">Breaking these commitments or the House rules leads to permanent removal.</p></fieldset>
+</div>
+</section>
+
+<section class="done" data-ch="9">
+<div class="pic" aria-hidden="true"><img src="keyhole.jpg" alt=""></div>
+<h2 tabindex="-1">Request received.</h2>
+<div class="intro"><p>We take every request seriously, and each one receives our full attention.</p><p>An answer may take up to two weeks. Everyone receives one.</p></div>
+</section>
+<nav class="nav" id="nav" hidden aria-label="Chapters">
+<button class="btn go" type="button" data-next><span id="next-t">Continue</span></button>
+<button class="btn back" type="button" data-back>Back</button>
+</nav>
+</form>
+<p class="pv">Design preview · nothing is sent</p>
+</main><div class="optbar" role="group" aria-label="Preview: opening page"><span>Opening</span><button type="button" data-opt="now">Now</button><button type="button" data-opt="cards">Cards</button><button type="button" data-opt="ref">Refined</button></div>
+</div>
+</div>
+
+<dialog id="code" aria-labelledby="code-t" aria-describedby="code-s"><div class="code-in"><button type="button" class="x" aria-label="Close the House Code" data-close></button><h2 id="code-t">The House Code.</h2><p class="code-s" id="code-s">The privilege of belonging.</p><ol class="code"><li><i aria-hidden="true">I</i><div><h3>Leave your name at the door.</h3><p>Only nicknames are used in the House. Revealing who you really are is yours alone to choose.</p></div></li><li><i aria-hidden="true">II</i><div><h3>What happens in the House stays in the House.</h3><p>No photographs, recordings or screenshots, and no sharing of anyone else’s personal details outside the House. Discretion never stops anyone from reporting harm or asking for help.</p></div></li><li><i aria-hidden="true">III</i><div><h3>Curiosity is welcome. Entitlement is not.</h3><p>No one is owed attention, touch or interaction from anyone else.</p></div></li><li><i aria-hidden="true">IV</i><div><h3>Consent is the only currency.</h3><p>Every intimate interaction needs the free, clear and ongoing consent of everyone involved. Anyone may change their mind at any moment.</p></div></li><li><i aria-hidden="true">V</i><div><h3>A no needs no explanation.</h3><p>A no is not an opening for negotiation.</p></div></li><li><i aria-hidden="true">VI</i><div><h3>Elegance is a behaviour, not just a dress code.</h3><p>Elegance shows in how you behave, how you treat others, and how you respect their boundaries.</p></div></li><li><i aria-hidden="true">VII</i><div><h3>Your key belongs to you alone.</h3><p>Invitations are not passed on, friends are not brought along, and access to the House is not revealed without approval.</p></div></li><li><i aria-hidden="true">VIII</i><div><h3>Connection is invited, never demanded.</h3><p>No flooding members with private messages, no harassment, and no reaching out again after a no.</p></div></li><li><i aria-hidden="true">IX</i><div><h3>Know your limits. Respect theirs.</h3><p>You are responsible for your drinking, your boundaries and your sexual health. A full STI screening is required, with results still valid on the date of each event. Anyone who cannot give consent does not take part in an intimate interaction.</p></div></li><li><i aria-hidden="true">X</i><div><h3>Protect the House and everyone in it.</h3><p>Membership depends on how you conduct yourself. Harming the safety, privacy or boundaries of others may lead to removal from the House.</p></div></li></ol><p class="code-end" id="code-end" aria-live="polite"></p><button type="button" class="btn code-ok" data-close>Close</button></div></dialog><script>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const f=$('#f'),secs=$$('section'),LAST=8,KEY='dh-questionnaire-v2';
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&!o.ch8){for(const k of ['cur','far'])if(o[k]>=5)o[k]++;o.ch8=1;localStorage.setItem(KEY,JSON.stringify(o))}}catch(_){}
+let cur=0;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* conditional questions */
+const cond=()=>$$('[data-if]').forEach(el=>{const on=el.dataset.if.split('&').every(c=>{const[n,v]=c.split('=');return f.querySelector(`[name="${n}"][value="${v}"]:checked`)});el.hidden=!on;if(!on&&el.matches('.tags label'))el.firstChild.checked=false});
+
+/* autosave: on this device, as they type */
+let t=0;
+const save=()=>{const d={cur,far,ch8:1};for(const el of f.elements){if(!el.name||el.type==='file')continue;
+ if(el.type==='radio'){if(el.checked)d[el.name]=el.value}else if(el.type==='checkbox'){(d[el.name]??=[]);if(el.checked)d[el.name].push(el.value||'on')}else d[el.name]=el.value}
+ localStorage.setItem(KEY,JSON.stringify(d));const s=$('#save');s.classList.add('on');clearTimeout(t);t=setTimeout(()=>s.classList.remove('on'),1600)};
+const load=()=>{let d;try{d=JSON.parse(localStorage.getItem(KEY))}catch(_){}if(!d)return 0;
+ for(const el of f.elements){if(!el.name||el.type==='file'||!(el.name in d))continue;const v=d[el.name];
+  if(el.type==='radio')el.checked=v===el.value;else if(el.type==='checkbox')el.checked=v.includes(el.value||'on');else el.value=v}
+ cond();return Math.min(d.cur||0,LAST)};
+
+/* checks for the current chapter */
+const say=(id,msg,el)=>{const e=document.getElementById(id);if(e)e.textContent=msg;if(el)el.setAttribute('aria-invalid',msg?'true':'false')};
+/* testing on this computer: nothing is required, so every screen can be seen empty */
+const TESTING=location.hostname==='127.0.0.1'||location.pathname.startsWith('/preview-q/');
+const size=x=>[...x.value.trim()].length;
+const check=n=>{if(TESTING&&n!==LAST)return true;const s=secs[n];let first=null;
+ const bad=(id,msg,el,focus)=>{say(id,msg,el);if(msg&&!first)first=focus||el};
+ for(const q of s.querySelectorAll('.q')){if(q.hidden)continue;
+  if(q.id==='dob'){const el=[...q.querySelectorAll('input')],v=el.map(x=>x.value.trim()),[d,mo,y]=v.map(Number),t=new Date(y,mo-1,d),now=new Date();
+   const real=v.every(x=>/^\d+$/.test(x))&&v[2].length===4&&t.getFullYear()===y&&t.getMonth()===mo-1&&t.getDate()===d&&t<now&&y>=now.getFullYear()-110;
+   const age=now.getFullYear()-y-(now<new Date(now.getFullYear(),mo-1,d)?1:0),gap=v.findIndex(x=>!x);
+   const m=gap>-1?'Please fill in the day, month and year.':!real?'That date doesn’t look right.':age<18?'The House opens its door to adults only.':'';
+   el.forEach((x,i)=>x.setAttribute('aria-invalid',!!m&&(gap<0||!v[i])));bad('dob-e',m,null,el[Math.max(gap,0)]);continue}
+  const inp=q.querySelector('input[type=text],input[type=email],input[type=tel],input[type=number],input[type=url],textarea');
+  if(inp&&(inp.required||inp.dataset.max&&inp.value.trim())){const v=inp.value.trim(),id=inp.id+'-e';let m='';
+   if(!v)m=inp.id==='nick'?'The House needs a name to call you by.':inp.id==='own'?'Tell us how you go by.':inp.id==='w-own'?'Tell us what they are to you.':inp.id==='content-own'?'Tell us what you would like to find.':'Please fill this in.';
+   else if(inp.type==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(v))m='That email doesn’t look complete.';
+   else if(inp.id==='w-email'&&v.toLowerCase()===$('#email').value.trim().toLowerCase())m='That is your own email. Please add theirs.';
+   else if(inp.type==='tel'&&(v.replace(/\D/g,'').length<9||v.replace(/\D/g,'').length>15))m='That phone number doesn’t look complete.';
+   else if(inp.dataset.max){const c=size(inp),lo=TESTING?0:+inp.dataset.min||0,hi=+inp.dataset.max;if(c<lo)m=`A little more, please. At least ${lo} characters.`;else if(c>hi)m=`A little shorter, please. ${c-hi} over the limit.`}
+   bad(id,m,inp)}
+  const r=q.querySelector('input[type=radio][required]');
+  if(r){const ok=!!q.querySelector(`input[name="${r.name}"]:checked`);const eid=q.getAttribute('aria-describedby')?.split(' ').pop();bad(eid,ok?'':'Please choose an answer.',null,r)}
+  const g=q.querySelector('[data-group-required]');
+  if(g){const ok=!!q.querySelector(`input[name="${g.name}"]:checked`);bad('conn-e',ok?'':'Please choose at least one answer.',null,g)}
+  const reqBoxes=[...q.querySelectorAll('input[type=checkbox][required]')];
+  if(reqBoxes.length){const miss=reqBoxes.filter(b=>!b.checked);bad('ok-e',miss.length?'To send your request, please agree to all three.':'',null,miss[0])}
+ }
+ if(first){first.focus();return false}return true};
+
+const grow=()=>{$$('[data-max]').forEach(x=>{const c=size(x),p=document.getElementById(x.id+'-c');p.textContent=`${c} / ${x.dataset.max}`;p.classList.toggle('over',c>+x.dataset.max)});if(!CSS.supports('field-sizing','content'))$$('section.on textarea').forEach(x=>{x.style.height='auto';x.style.height=x.scrollHeight+1+'px'})};
+/* move between chapters */
+let far=0;
+const show=n=>{secs[cur].classList.remove('on');cur=n;const s=secs[n];s.classList.add('on');if(n<=LAST)far=Math.max(far,n);
+ $$('.side [data-go]').forEach(b=>{const k=+b.dataset.go;b.disabled=k>far;if(k===n)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+ const inQ=n>=1&&n<=LAST;$('#nav').hidden=!inQ;$('#lay').classList.toggle('solo',!inQ);$$('.side li').forEach((l,i)=>l.classList.toggle('now',i+1===n));
+ $('#bar').style.width=(n===0?0:n>LAST?100:n/(LAST+1)*100)+'%';
+ $('#step').textContent=inQ?`Chapter ${n} of ${LAST} · ${s.dataset.title}`:'';
+ $('#next-t').textContent=n===LAST?'Send my request':'Continue';
+ $('[data-back]').hidden=n<=1;$('#hback').hidden=!inQ;$('#hback').setAttribute('aria-label',n===1?'Back to the opening page':'Back to the previous chapter');
+ scrollTo({top:0,behavior:calm?'auto':'smooth'});s.querySelector('h1,h2').focus({preventScroll:true});grow();save()};
+f.addEventListener('click',e=>{
+ if(e.target.closest('[data-next]')){if(cur>0&&!check(cur))return;
+  if(cur===LAST){for(let k=1;k<LAST;k++)if(!check(k)){show(k);check(k);return}
+   /* design preview: nothing is sent */$('#bar').style.width='100%';show(LAST+1);localStorage.removeItem(KEY);return}
+  show(cur+1)}
+ if(e.target.closest('[data-back]'))show(Math.max(1,cur-1))});
+$('#hback').addEventListener('click',()=>{if(cur>=1&&cur<=LAST)show(cur-1)});
+f.addEventListener('input',e=>{cond();grow();save();if(e.target.closest('#dob')){say('dob-e','');$$('#dob input').forEach(x=>x.setAttribute('aria-invalid','false'))}if(e.target.getAttribute('aria-invalid')==='true')say(e.target.id+'-e','',e.target)});
+/* date of birth: two digits move on to the next box, Backspace in an empty one steps back */
+$$('#dob input').forEach((x,i,all)=>{
+ x.addEventListener('input',e=>{if(i<2&&/^\d\d$/.test(x.value)&&!/^delete/.test(e.inputType||'')&&document.activeElement===x){all[i+1].focus();all[i+1].select()}});
+ x.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!x.value&&i){e.preventDefault();all[i-1].focus()}})});
+f.addEventListener('change',e=>{cond();if(e.target.matches('[type=radio],[type=checkbox]')){const m=e.target.closest('.q')?.querySelector('.err');if(m)m.textContent=''}save()});
+
+const NAMES={
+ Mysterious:{f:'Lilith Salome Delilah Morgana Circe Calypso Pandora Persephone Selene Vesper Mystique Ravenna Seraphine Isolde Ophelia Odette Odile Giselle Elektra Cassandra Andromeda Ariadne Artemisia Carmilla Dahlia Desdemona Evangeline Esmeralda Allure Amara Anais Aurora Astra Azura Celeste Cleo Colette Dominique Delphine Elvira Estelle Fleur Genevieve Inanna Indira Ivy Jezebel Kassia Katya Lenore Ligeia Lorelei Lucille Luna Lyra Magdalena Marlena Melusine Mona Mireille Nerissa Oceane Opaline Orchid Ondine Paloma Phaedra Rhiannon Sabine Samira Saskia Severine Sibyl Simone Sirena Soraya Sylvie Tatiana Thais Theda Titania Violetta Xandra Zenobia Zara Bastet Hecate Nocturna Illusia Velvetine Satine Sable Mirabel Nephele Eurydice Philomena Lucinda Leonora Rosalind Eloise Sidonie Solange Ottilie Isabeau Melisande Ilaria Noemie Lunette Amethyst'.split(' '),m:'Dante Lucian Dorian Orpheus Morpheus Hades Orion Draven Caspian Ambrose Lazarus Zephyr Caius Cassian Evander Thorne Blackwood Corvus Osiris Anubis Horus Merlin Oberon Prospero Faust Mephisto Byron Heathcliff Rochester Darcy Valentin Vladimir Dimitri Nikolai Sergei Anatole Bastien Olivier Florian Fabian Emilian Aurelian Cyprian Tristan Percival Lysander Leander Endymion Hypnos Erebus Triton Proteus Altair Rigel Sirius Draco Janus Sylvan Soren Anders Stellan Magnus Leif Bram Vincent Houdini Casimir Lorcan Ronan Cormac Tiernan Killian Declan Alaric Tarquin Balthazar Caspar Melchior Ezra Azrael Raziel Malachi Zoltan Nocturne Obsidian Midnight Slate Cobalt Raven Wolfe'.split(' '),u:'Onyx Noir Nyx Echo Shadow Velvet Indigo Sphinx Eclipse Dusk Twilight Smoke Ember Cipher Enigma Riddle Secret Whisper Hush Mirage Phantom Lux Lune Mist Haze Incense Myrrh Musk Oud Amber Saffron Opal Jet Sapphire Absinthe Reverie Trance Dream Masque Domino Kismet Karma Omen Tarot Elixir Potion Silk Satin Cashmere Lace Keyhole Boudoir Stranger Lynx Panther Moth Nova Astral'.split(' ')},
+ Playful:{f:'Coco Kiki Roxy Trixie Lola Gigi Fifi Bibi Candy Cherry Honey Ginger Peaches Foxy Kitty Dixie Pepper Betty Lulu Tootsie Sugar Brandy Sherry Margarita Mimosa Bellini Bonbon Pixie Mitzi Bettina Babette Suzette Nanette Ninette Mignon Cherie Bijou Chouchou Praline Dulce Dolce Caramella Vanilla Cocoa Clementine Mandarine Strawberry Raspberry Bardot Marilyn Monroe Jayne Dita Burlesque Cancan Moulin Zsazsa Zuzu Mimi Didi Dodo Frou Frenchie Paris Riviera Capri Amalfi Ibiza Havana Copacabana Samba Rumba Salsa Lambada Conga Bossa Bambola Bella Bellissima Principessa Biscotti Ciliegia Pesca Winks Dimples Freckles Curls Smooch Kisses Garter Bikini Tutu Boa Sequin Glitter Tinsel Lipgloss Pinup Marabou Pompadour Tiffany Bubbles Fizz Poppy Peony Tulip Flirt Coquette'.split(' '),m:'Romeo Casanova Rio Ziggy Jagger Elvis Bowie Rocco Dino Vegas Bruno Gino Enzo Nico Paolo Franco Marcello Fellini Mastroianni Vito Luca Lorenzo Fabio Carlo Rico Paco Pablo Diego Chico Javier Santiago Mateo Rafael Fernando Armando Alejandro Ricardo Sancho Zorro Quixote Dandy Playboy Bachelor Charmer Smooth Slick Swagger Suave Hustle Lucky Bond Bogart Brando Sinatra Dean McQueen Newman Redford Gable Flynn Presley Hendrix Prince Marley Santana Clapton Lennon Tex Dallas Austin Memphis Boston Cash Dollar Buck Duke Rusty Sonny Baxter Dexter Felix Oscar Louie Rocky Rambler Rover Bandit Rascal Scamp Scoundrel Trickster Joker Jester Whiskey Bourbon Rum Tequila Mojito Negroni Campari Martini Espresso Cognac Stetson Fedora Tux Hunk Stud'.split(' '),u:'Tease Tickle Wink Mischief Cheeky Frisky Sassy Peekaboo Naughty Tango Mambo Disco Boogie Jive Jazz Swing Champagne Prosecco Spritz Daiquiri Truffle Toffee Caramel Cinnamon Mango Papaya Guava Lychee Passionfruit Pomegranate Fig Nectar Syrup Eclair Brioche Bubbly Confetti Carnival Fiesta Jackpot Bingo Dice Blush Giggles Crush Fling Tryst Flirty Sundae Cupid Darling Sweets Encore Afterparty'.split(' ')},
+ Dangerous:{f:'Scarlet Siren Minx Vixen Tigress Lioness Viper Belladonna Medusa Banshee Valkyrie Amazon Bellona Kali Medea Nemesis Vendetta Venom Vampira Vampirella Carmen Catarina Lucrezia Bonnie Barbarella Roxana Raquel Ramona Sadie Stiletto Fishnet Corset Lipstick Crimson Carmine Cerise Ruby Garnet Hellcat Catwoman Leona Tigra Foxfire Wildcat Sheba Gilda Matahari Fatale Temptress Seductra Enchantra Vamp Harlow Hayworth Bacall Garbo Dietrich Marlene Greta Rita Lana Veronica Blackrose Nightshade Oleander Foxglove Thorn Briar Rosethorn Cobra Mamba Adder Widow Arachne Hydra Gorgon Lamia Harpy Furia Tempesta Diabla Demona Lucifera Inferna Ignita Fuega Flamenca Cayenne Paprika Chili Sangria Rapture Scandal Desire Lust Envy Temptation Obsession Notorious Bombshell Dynamite Firecracker Heartbreaker Trouble Riot Rebelle Bandita Desperada Outlaw'.split(' '),m:'Blaze Rogue Wilde Lucifer Diablo Devil Demon Damien Fury Ares Mars Loki Fenrir Vulcan Titan Spartan Gladiator Spartacus Achilles Hector Ajax Perseus Theseus Conan Viking Ragnar Bjorn Thor Odin Gunnar Ronin Samurai Shogun Ninja Matador Torero Corsair Pirate Buccaneer Barbossa Renegade Maverick Desperado Gambit Gambler Highwayman Heist Alibi Capone Corleone Soprano Montana Luciano Clyde Wolf Wolverine Jackal Coyote Jaguar Leopard Tiger Lion Puma Falcon Hawk Eagle Condor Shark Python Stallion Mustang Bronco Ram Dragon Drake Ranger Cowboy Outrider Drifter Ryder Harley Ducati Diesel Nitro Octane Axel Steele Stone Flint Granite Iron Hammer Blade Saber Dagger Razor Lance Leather Denim Brimstone Hellfire Inferno Tempest Tornado Typhoon Maximus'.split(' '),u:'Jinx Rebel Fox Storm Vice Sin Sinner Wicked Danger Risk Feral Fever Flame Wildfire Spark Scorch Sizzle Heat Lava Magma Chaos Havoc Mayhem Poison Merlot Roulette Blackjack Poker Ace Spade Bluff Wager Fang Claw Bite Growl Prowl Whip Lash Velour Voltage Vortex Lightning Thunder Hurricane Cyclone Midas Bloodmoon Forbidden Taboo Untamed Reckless Fierce Daring Insatiable Smolder'.split(' ')},
+ Regal:{f:'Duchess Contessa Empress Queen Reine Regina Princess Baroness Marquise Countess Sultana Tsarina Infanta Maharani Majesty Highness Madame Mademoiselle Donna Bellezza Cleopatra Nefertiti Theodora Josephine Antoinette Marguerite Guinevere Cordelia Octavia Aurelia Livia Cornelia Lavinia Portia Agrippina Messalina Poppaea Drusilla Faustina Venus Aphrodite Athena Artemis Hera Juno Minerva Psyche Helena Hermia Dubarry Medici Borgia Sforza Montespan Recamier Beatrix Alexandra Anastasia Ekaterina Valentina Angelica Allegra Arabella Bianca Carlotta Cosima Donatella Eleonora Francesca Gabriella Ginevra Graziella Isabella Lucia Ludovica Mirella Ornella Raffaella Simonetta Violante Vittoria Tiara Diadem Pearl Diamante Diva Prima Ballerina Aria Magnolia Camellia Gardenia Amaryllis Orchidea Wisteria Chanel Dior Hermes Givenchy Schiaparelli Lanvin Cartier Boucheron Guerlain Chantilly Champagna Margaux Veuve Clicquot Versailles Celestine Leontine'.split(' '),m:'Baron Marquis Rex King Emperor Count Viscount Earl Lord Sultan Khan Maharaja Pharaoh Caesar Tsar Regent Monarch Sovereign Dauphin Vizier Pasha Emir Consul Senator Ambassador Chancellor Captain Knight Chevalier Cavalier Musketeer Dartagnan Athos Porthos Aramis Lancelot Galahad Gawain Excalibur Leonidas Alexander Darius Xerxes Cyrus Ramses Augustus Aurelius Octavian Hadrian Trajan Cassius Lucius Cicero Nero Antony Brutus Titus Valerian Constantine Maximilian Leopold Ferdinand Frederick Sebastian Augustin Apollo Zeus Adonis Eros Jupiter Poseidon Dionysus Bacchus Helios Atlas Hercules Narcissus Ganymede Hyperion Sterling Knox Sinclair Beaumont Montague Devereux Beauregard Montclair Belmont Fairfax Fitzroy Lafayette Wellington Kensington Windsor Remington Harrington Huntington Lexington Whitmore Vanderbilt Astor Gatsby Bentley Royce Aston Bugatti Maserati'.split(' '),u:'Jewel Royal Noble Crown Throne Scepter Signet Dynasty Legacy Glory Triumph Valor Honor Grace Fortune Treasure Opulence Splendor Platinum Gold Silver Ivory Diamond Emerald Crystal Marble Cameo Gilt Solitaire Bordeaux Burgundy Bollinger Krug Armagnac Caviar Beluga Opera Maestro Virtuoso Symphony Monaco Savoy Ritz Alhambra Palazzo Chateau Manor Ermine Brocade Damask Imperial Majestic Paragon Prestige Haute Couture Vogue Icon'.split(' ')}};
+const HELLO={Mysterious:n=>`Shh, ${n}.`,Playful:n=>`Oh, hello, ${n}.`,Dangerous:n=>`Careful, ${n}.`,Regal:n=>`We bow, ${n}.`};
+const nick=$('#nick'),star=$('#magic'),wb=$('#wh-back'),bag={};let own='',mood='',mine=true,full='',tick=0,turns=0;
+const greet=()=>{const v=nick.value.trim(),g=$('#nick-g');$('#nick-i').hidden=!!v;g.hidden=!v;g.textContent=v?(!mine&&HELLO[mood]||(n=>`Enchanted, ${n}.`))(v):''};
+/* the whole name is kept even if they move on mid-whisper */
+const settle=()=>{if(!full)return;clearInterval(tick);nick.value=full;full='';greet();save()};
+/* the names follow the gender they chose; no answer yet, or Other, draws from all */
+const pool=()=>{const g={Woman:'f',Man:'m'}[$('[name=gender]:checked')?.value],from=mood?[NAMES[mood]]:Object.values(NAMES);
+ return[g||'all',from.flatMap(x=>g?x[g]:[...x.f,...x.m,...x.u])]};
+const whisper=()=>{settle();if(mine&&nick.value.trim())own=nick.value.trim();mine=false;
+ const[g,all]=pool(),key=g+mood;
+ if(!bag[key]?.length)bag[key]=all.filter(n=>n!==nick.value).map(n=>[Math.random(),n]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+ const n=bag[key].pop();star.querySelector('svg').style.rotate=++turns*360+'deg';
+ star.setAttribute('aria-expanded','true');$('#styles').hidden=false;
+ $$('.moods button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.mood===mood));
+ say('nick-e','',nick);$('#wh-s').textContent='The House whispers: '+n;
+ wb.hidden=!own;wb.textContent=own?`Or go back to ${own}`:'';
+ full=n;if(calm)return settle();
+ $('#nick-g').hidden=true;$('#nick-i').hidden=true;let c=0;nick.value='';tick=setInterval(()=>{nick.value=n.slice(0,++c);if(c>=n.length)settle()},45)};
+f.addEventListener('click',e=>{const b=e.target.closest('[data-mood]');
+ if(b){settle();mood=b.dataset.mood;return whisper()}
+ if(e.target.closest('#magic'))return whisper();settle();
+ if(e.target===wb){nick.value=own;own='';mine=true;wb.hidden=true;greet();save();nick.focus()}},true);
+nick.addEventListener('input',()=>{clearInterval(tick);full='';mine=true;greet()});
+
+/* photos: choose, drag in, replace, remove. JPEG or PNG up to 3 MB; shrunk on the device to at most 2000px before sending */
+const MAXB=3*1024*1024,KINDS=['image/jpeg','image/png'],slots=$$('.ph .slot'),phE=$('#ph-e');
+const shrink=file=>createImageBitmap(file).then(b=>{const k=Math.min(1,2000/Math.max(b.width,b.height)),c=document.createElement('canvas');
+ c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);const x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,c.width,c.height);x.drawImage(b,0,0,c.width,c.height);
+ return new Promise(ok=>c.toBlob(ok,'image/jpeg',.85))}).catch(()=>null);
+const clear=slot=>{const inp=slot.querySelector('input');inp.value='';slot.querySelector('img')?.remove();slot.classList.remove('has');slot.ready=null};
+const put=(slot,file,fromDrop)=>{const name=slot.dataset.name,inp=slot.querySelector('input');
+ const m=!KINDS.includes(file.type)?`${name}: please choose a JPEG or PNG photo.`:file.size>MAXB?`${name}: this photo is over 3 MB. Please choose a smaller one.`:'';
+ phE.textContent=m;if(m){if(!fromDrop)inp.value='';return false}
+ if(fromDrop){const t=new DataTransfer();t.items.add(file);inp.files=t.files}
+ slot.querySelector('img')?.remove();const img=new Image();img.alt='';img.src=URL.createObjectURL(file);slot.querySelector('label').appendChild(img);
+ slot.classList.add('has');slot.ready=shrink(file);return true};
+slots.forEach((slot,i)=>{const inp=slot.querySelector('input');
+ inp.addEventListener('change',()=>{const f=inp.files[0];if(f)put(slot,f,false)});
+ slot.querySelector('.del').addEventListener('click',()=>{clear(slot);phE.textContent='';inp.focus()});
+ slot.addEventListener('dragover',e=>{if(!e.dataTransfer.types.includes('Files'))return;e.preventDefault();e.dataTransfer.dropEffect='copy';
+  if(!slot.classList.contains('over')){slots.forEach(x=>x.classList.toggle('over',x===slot));slot.querySelector('.drop').textContent=slot.classList.contains('has')?'Drop to replace':'Drop to add'}});
+ slot.addEventListener('dragleave',e=>{if(!slot.contains(e.relatedTarget))slot.classList.remove('over')});
+ slot.addEventListener('drop',e=>{e.preventDefault();e.stopPropagation();endDrag();
+  const files=[...e.dataTransfer.files];if(!files.length)return;
+  const order=[slot,...slots.slice(i+1),...slots.slice(0,i)].filter((x,k)=>k===0||!x.classList.contains('has'));
+  let placed=0;files.slice(0,order.length).forEach((f,k)=>{if(put(order[k],f,true))placed++});
+  if(files.length>order.length&&!phE.textContent)phE.textContent='Only four photos fit. The rest were left out.'})});
+/* while files are dragged over the page, every frame shows it can take them; a drop elsewhere opens nothing */
+let depth=0;const endDrag=()=>{depth=0;document.body.classList.remove('dragging');slots.forEach(x=>x.classList.remove('over'))};
+addEventListener('dragenter',e=>{if(!e.dataTransfer.types.includes('Files'))return;depth++;document.body.classList.add('dragging')});
+addEventListener('dragleave',e=>{if(!e.dataTransfer.types.includes('Files'))return;if(--depth<=0)endDrag()});
+addEventListener('dragover',e=>{if(e.dataTransfer.types.includes('Files'))e.preventDefault()});
+addEventListener('drop',e=>{if(e.dataTransfer.types.includes('Files')){e.preventDefault();endDrag()}});
+
+/* House Code dialog: opens from "I have read", closes with Close, the cross, Esc or a tap outside; focus returns to the link */
+const code=$('#code');
+$$('.lnk').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();code.showModal();code.scrollTop=0;code.querySelector('.x').focus()}));
+code.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>code.close()));
+code.addEventListener('click',e=>{if(e.target===code)code.close()});
+/* the rules box unlocks only once the House Code has been read to its end */
+const ok2=$('[name=ok2]'),READ=KEY+'-code-read';let codeRead=localStorage.getItem(READ)==='1';
+const lock=()=>ok2.setAttribute('aria-disabled',String(!codeRead));lock();
+const atEnd=()=>{if(codeRead||!code.open)return;if(code.scrollTop+code.clientHeight>=code.scrollHeight-8){codeRead=true;localStorage.setItem(READ,'1');lock();
+ $('#code-end').textContent='Thank you. You can now tick the box.'}};
+code.addEventListener('scroll',atEnd,{passive:true});
+$$('.lnk').forEach(a=>a.addEventListener('click',()=>{$('#code-end').textContent='';requestAnimationFrame(()=>requestAnimationFrame(atEnd))}));
+ok2.addEventListener('click',e=>{if(codeRead)return;e.preventDefault();$('.lnk').click()});
+code.addEventListener('close',()=>{if(codeRead&&!ok2.checked)ok2.focus();else $('.lnk').focus()});
+
+/* the chapter list: open any chapter already reached */
+$$('.side [data-go]').forEach(b=>b.addEventListener('click',()=>{const k=+b.dataset.go;if(k!==cur&&k<=far)show(k)}));
+
+/* preview only: switch between the opening page directions */
+const setOpt=o=>{document.body.dataset.opt=o;localStorage.setItem('dh-opening-opt3',o);$$('.optbar [data-opt]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.opt===o)))};
+{const o=localStorage.getItem('dh-opening-opt3');setOpt(['now','cards','ref'].includes(o)?o:'ref')}
+$$('.optbar [data-opt]').forEach(b=>b.addEventListener('click',()=>setOpt(b.dataset.opt)));
+
+/* a returning visitor continues where they stopped */
+const back=load();greet();try{far=Math.max(back,+JSON.parse(localStorage.getItem(KEY)).far||0)}catch(_){}if(!codeRead&&ok2.checked){ok2.checked=false;save()}
+if(back>0){$('#start-t').textContent='Continue where I stopped';$('[data-ch="0"] [data-next]').addEventListener('click',e=>{e.stopPropagation();show(back)},{once:true,capture:true})}
+}</script>
+</body></html>
