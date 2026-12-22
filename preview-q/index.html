@@ -506,6 +506,10 @@ main>form{padding-bottom:0}
 /* v85: the length rule under the field, bottom left */
 .lim{font-size:15px;line-height:20px;color:var(--soft)}
 .under:has(.err:not(:empty)) .lim{display:none}
+/* v86: sending */
+.send-e:empty{display:none}
+.agree-note+.send-e{margin-top:16px}
+[data-next]:disabled{opacity:.6;cursor:progress}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -607,7 +611,7 @@ main>form{padding-bottom:0}
 <h2 tabindex="-1">Your agreement.</h2>
 <div class="qs">
 <div class="vals"><p>Curiosity is welcome.<span>Entitlement is not.</span></p><p>A no is enough.<span>It needs no explanation.</span></p><p>Elegance is a behaviour.<span>Not just a dress code.</span></p><p>What happens here<span>stays here.</span></p></div>
-<fieldset class="q" aria-describedby="ok-e"><legend class="sr">Your agreement</legend><div class="ch agree"><label><input type="checkbox" name="ok1" required>I commit to respecting privacy, discretion, boundaries and consent.</label><label><input type="checkbox" name="ok2" required aria-disabled="true" aria-describedby="ok2-h"><span><a href="#code" class="lnk" aria-haspopup="dialog">I have read</a> and accept the House rules.<span class="sr" id="ok2-h"> To tick this box, open the House Code and read it to the end.</span></span></label><label><input type="checkbox" name="ok3" required>I understand that I can reapply after a six-month cooling period.</label></div><p class="err" id="ok-e"></p><p class="small agree-note">Breaking these commitments or the House rules leads to permanent removal.</p></fieldset>
+<fieldset class="q" aria-describedby="ok-e"><legend class="sr">Your agreement</legend><div class="ch agree"><label><input type="checkbox" name="ok1" required>I commit to respecting privacy, discretion, boundaries and consent.</label><label><input type="checkbox" name="ok2" required aria-disabled="true" aria-describedby="ok2-h"><span><a href="#code" class="lnk" aria-haspopup="dialog">I have read</a> and accept the House rules.<span class="sr" id="ok2-h"> To tick this box, open the House Code and read it to the end.</span></span></label><label><input type="checkbox" name="ok3" required>I understand that I can reapply after a six-month cooling period.</label></div><p class="err" id="ok-e"></p><p class="small agree-note">Breaking these commitments or the House rules leads to permanent removal.</p><p class="err send-e" id="send-e" role="alert"></p></fieldset>
 </div>
 </section>
 
@@ -690,9 +694,28 @@ const show=n=>{secs[cur].classList.remove('on');cur=n;const s=secs[n];s.classLis
 f.addEventListener('click',e=>{
  if(e.target.closest('[data-next]')){if(cur>0&&!check(cur))return;
   if(cur===LAST){for(let k=1;k<LAST;k++)if(!check(k)){show(k);check(k);return}
-   /* design preview: nothing is sent */$('#bar').style.width='100%';show(LAST+1);localStorage.removeItem(KEY);return}
+   const b=e.target.closest('[data-next]');if(!b.disabled)send(b);return}
   show(cur+1)}
  if(e.target.closest('[data-back]'))show(Math.max(1,cur-1))});
+/* sending: the answers, chapter by chapter, and the four photos go to the House */
+const SEND_TO='https://script.google.com/macros/s/AKfycbzdHw7sjV1JIZq_b71sKknAMRuWjlvxfCHsDoGLDN0Oz_nmqYvxtbyT1mouZuogBgdG/exec';
+const qText=q=>{const l=q.querySelector(':scope>legend,:scope>label,:scope>.lab');return l?l.textContent.trim():''};
+const asData=b=>new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=()=>ok(null);r.readAsDataURL(b)});
+const collect=async()=>{const answers=[];
+ for(let k=1;k<=LAST;k++){const s=secs[k];
+  for(const q of s.querySelectorAll('.q')){if(q.closest('[hidden]')||q.querySelector('input[type=file]'))continue;
+   const vals=[];
+   q.querySelectorAll('input,textarea,select').forEach(x=>{if(x.closest('.q')!==q)return;
+    if(x.type==='radio'||x.type==='checkbox'){if(x.checked)vals.push(x.value&&x.value!=='on'?x.value:'Agreed: '+x.closest('label').textContent.trim())}
+    else if(x.value.trim())vals.push(x.value.trim())});
+   answers.push({ch:s.dataset.title,q:qText(q)||s.dataset.title,a:vals.join(q.id==='dob'?' / ':q.querySelector('textarea')?'\n\n':', ')})}}
+ const photos=[];let c=0;for(const slot of slots){const n=slot.dataset.name,lab=n==='Your choice'?n+' '+(++c):n,b=slot.ready&&await slot.ready;if(b){const d=await asData(b);if(d)photos.push({label:lab,data:d})}}
+ return {nick:$('#nick').value.trim(),answers,photos}};
+const send=async btn=>{btn.disabled=true;$('#next-t').textContent='Sending…';$('#send-e').textContent='';
+ try{const r=await fetch(SEND_TO,{method:'POST',body:JSON.stringify(await collect())});const j=await r.json();if(!j.ok)throw 0;
+  $('#bar').style.width='100%';show(LAST+1);localStorage.removeItem(KEY)}
+ catch(_){$('#next-t').textContent='Send my request';$('#send-e').textContent='Your request could not be sent just now. Your answers are kept here, so please try again in a moment.'}
+ finally{btn.disabled=false}};
 $('#hback').addEventListener('click',()=>{if(cur>=1&&cur<=LAST)show(cur-1)});
 f.addEventListener('input',e=>{cond();grow();save();if(e.target.closest('#dob')){say('dob-e','');$$('#dob input').forEach(x=>x.setAttribute('aria-invalid','false'))}if(e.target.getAttribute('aria-invalid')==='true')say(e.target.id+'-e','',e.target)});
 /* date of birth: two digits move on to the next box, Backspace in an empty one steps back */
