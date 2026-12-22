@@ -526,6 +526,10 @@ main>form{padding-bottom:0}
  .done .journey .node{position:absolute;left:-28px;top:5px}
  .done .journey b{margin-top:0;font-size:15px;line-height:20px}
  .done .journey .d{margin-top:2px;font-size:14px;line-height:20px}}
+/* v89: three steps and one line under them */
+.done .journey{grid-template-columns:repeat(3,1fr)}
+.done .j-note{margin-top:32px;font-size:15px;line-height:22px;color:var(--blush)}
+@media(max-width:719px){.done .journey{grid-template-columns:1fr}.done .j-note{margin-top:24px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -634,7 +638,7 @@ main>form{padding-bottom:0}
 <div class="pic" aria-hidden="true"><img src="keyhole.jpg" alt=""></div>
 <h2 tabindex="-1">Request received.</h2>
 <div class="intro"><p>We take every request seriously, and each one receives our full attention.</p></div>
-<div class="more"><h3 class="next-r">What happens next</h3><ol class="journey"><li class="here"><span class="node" aria-hidden="true"></span><b>Your request</b><span class="d">Received.</span></li><li><span class="node" aria-hidden="true"></span><b>A first answer</b><span class="d">For everyone, within two weeks.</span></li><li><span class="node" aria-hidden="true"></span><b>An interview</b><span class="d">If there is a match.</span></li><li><span class="node" aria-hidden="true"></span><b>A final answer</b><span class="d">After the interview.</span></li></ol></div>
+<div class="more"><h3 class="next-r">What happens next</h3><ol class="journey"><li class="here"><span class="node" aria-hidden="true"></span><b>Your request</b><span class="d">Received.</span></li><li><span class="node" aria-hidden="true"></span><b>An interview</b><span class="d">If there is a match.</span></li><li><span class="node" aria-hidden="true"></span><b>Get your key</b><span class="d">After an interview.</span></li></ol><p class="j-note">An answer for everyone, within two weeks.</p></div>
 </section>
 <nav class="nav" id="nav" hidden aria-label="Chapters">
 <button class="btn go" type="button" data-next><span id="next-t">Continue</span></button>
