@@ -491,6 +491,7 @@ h2+.q,h2+.qs>.q:first-child,h2+.qs>.vals:first-child{margin-top:40px}
 .tags label:has(:checked),.ch:not(.agree) label:has([type=radio]:checked),.moods [aria-pressed=true]{
  background:#e6b27429;border-color:var(--brass);box-shadow:inset 0 0 0 1px var(--brass);color:var(--blush)}
 .tags label:has(:checked):hover,.ch:not(.agree) label:has([type=radio]:checked):hover{background:#e6b27433}
+@media(max-width:719px){body:has(.cover.on) main{padding-bottom:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -607,7 +608,7 @@ h2+.q,h2+.qs>.q:first-child,h2+.qs>.vals:first-child{margin-top:40px}
 </nav>
 </form>
 <p class="pv">Design preview · nothing is sent</p>
-</main><div class="optbar" role="group" aria-label="Preview: opening page"><span>Opening</span><button type="button" data-opt="now">Now</button><button type="button" data-opt="cards">Cards</button><button type="button" data-opt="ref">Refined</button></div>
+</main>
 </div>
 </div>
 
@@ -765,7 +766,7 @@ $$('.side [data-go]').forEach(b=>b.addEventListener('click',()=>{const k=+b.data
 
 /* preview only: switch between the opening page directions */
 const setOpt=o=>{document.body.dataset.opt=o;localStorage.setItem('dh-opening-opt3',o);$$('.optbar [data-opt]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.opt===o)))};
-{const o=localStorage.getItem('dh-opening-opt3');setOpt(['now','cards','ref'].includes(o)?o:'ref')}
+setOpt('ref');
 $$('.optbar [data-opt]').forEach(b=>b.addEventListener('click',()=>setOpt(b.dataset.opt)));
 
 /* a returning visitor continues where they stopped */
