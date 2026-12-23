@@ -181,8 +181,9 @@ h1,h2{font-size:36px;line-height:44px}
 #magic:hover{background:#e6b27433}
 #magic span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .star{flex:none;width:20px;height:20px;fill:var(--brass);transition:rotate .7s cubic-bezier(.3,1.4,.5,1)}
-.hello{min-height:28px;margin-top:8px;font-size:15px;line-height:20px;color:var(--soft)}
-.hello span{display:block;padding-top:4px}
+.hello{min-height:50px;margin-top:8px;font-size:15px;line-height:22px;color:var(--soft)}
+.hello span{display:block}
+.hello:has(+.err:not(:empty)){min-height:0}.hello+.err{margin-top:4px}
 .hello b{display:block;font:400 20px/28px var(--serif);color:var(--brass);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:hello .7s cubic-bezier(.2,.75,.2,1)}
 @keyframes hello{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 #styles{margin-top:16px;animation:unfold .5s cubic-bezier(.2,.75,.2,1)}
@@ -192,7 +193,7 @@ h1,h2{font-size:36px;line-height:44px}
 .moods [aria-pressed=true]{border-color:var(--brass);background:#e6b2741f}
 #magic:focus-visible,.moods button:focus-visible,#wh-back:focus-visible{outline:2px solid var(--blush);outline-offset:2px}
 #wh-back{display:inline;padding:0;border:0;background:none;color:var(--brass);line-height:20px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-@media(max-width:719px){.hello{min-height:44px}#styles{margin-top:0}}
+@media(max-width:719px){.hello{min-height:48px}#styles{margin-top:0}}
 @media(min-width:720px){
  .row{grid-template-columns:1fr 156px;gap:16px}
  #magic span{position:static;width:auto;height:auto;overflow:visible;clip-path:none}
@@ -447,7 +448,7 @@ h2+.q,h2+.qs>.q:first-child,h2+.qs>.vals:first-child{margin-top:40px}
  .cards h3,.steps h3{font-size:17px;line-height:26px}}
 @media(max-width:374px){.journey b{font-size:14px;line-height:20px}}
 /* v73: the greeting at hint scale */
-.hello b{font:500 15px/22px var(--sans)}
+.hello b{margin-top:4px;font:500 15px/22px var(--sans)}
 @media(min-width:720px){.hello b{font-size:16px;line-height:24px}}
 /* v74: header back arrow, phones and tablets */
 .top b{margin-right:auto}
@@ -538,7 +539,7 @@ main>form{padding-bottom:0}
   --band:168px;--hero0:56vh;--hero9:44vh;--plate:var(--band);background:var(--night)}
  @supports (height:1svh){body{--hero0:56svh;--hero9:44svh}}
  body[data-plate="0"]{--plate:var(--hero0)}body[data-plate="9"]{--plate:var(--hero9)}
- .wrap{position:relative;z-index:1;width:auto;max-width:calc(560px + var(--gl) + var(--gr));margin:0 auto;padding:0 var(--gr) calc(var(--bar,80px) + 8px) var(--gl)}
+ .wrap{position:relative;z-index:1;width:auto;max-width:calc(560px + var(--gl) + var(--gr));margin:0 auto;padding:0 var(--gr) calc(var(--bar,80px) + 4px) var(--gl)}
  body[data-plate="9"] .wrap{padding-bottom:calc(40px + var(--sab))}
 
  /* chapter plate: a full-bleed image band behind the top bar, melting into the page */
@@ -595,8 +596,7 @@ main>form{padding-bottom:0}
  .row{grid-template-columns:1fr 52px;gap:8px}
  #magic{height:52px}
  .dob{gap:8px}.dob input{padding:0 12px}
- #f .hello{margin-top:8px;min-height:40px;font-size:14px;line-height:20px}
- #f .hello span{padding-top:0}
+ #f .hello{margin-top:8px;min-height:0;font-size:14px;line-height:20px}
  #f .hello b{font-size:14px;line-height:20px}
  #f #styles{margin-top:8px}
 
@@ -709,7 +709,7 @@ main>form{padding-bottom:0}
 <div class="qs">
 <fieldset class="q" aria-describedby="gender-e"><legend>How do you define your gender?</legend><div class="ch c3"><label><input type="radio" name="gender" value="Woman" required>Woman</label><label><input type="radio" name="gender" value="Man">Man</label><label><input type="radio" name="gender" value="Other">Other</label></div><p class="err" id="gender-e"></p></fieldset>
 <div class="q sub" data-if="gender=Other" hidden><label for="own">How do you go by?</label><p class="hint" id="own-h">In your own words.</p><input id="own" name="own" type="text" required maxlength="40" aria-describedby="own-h own-e" autocomplete="off"><p class="err" id="own-e"></p></div>
-<div class="q name"><label for="nick">Your name in the House</label><p class="hint" id="nick-h">Leave your real name at the door. Once given, it can never be changed.</p><div class="row"><input id="nick" name="nick" type="text" placeholder="e.g. Velvet" required maxlength="20" aria-describedby="nick-h nick-e" autocomplete="off" autocapitalize="words" spellcheck="false"><button type="button" id="magic" aria-expanded="false" aria-controls="styles" aria-describedby="nick-i"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3c.9 5.6 2.9 7.6 8.500 8.500-5.600.9-7.600 2.900-8.500 8.500-.9-5.600-2.900-7.600-8.500-8.500C8.100 10.600 10.100 8.600 11 3z"/><path d="M19.500 2.500c.3 1.700.8 2.200 2.500 2.500-1.700.3-2.200.8-2.500 2.500-.3-1.700-.8-2.200-2.500-2.500 1.700-.3 2.200-.8 2.500-2.500z"/></svg><span>Inspire me</span></button></div><p class="hello"><span id="nick-i">No name in mind? Tap the star, and the House will whisper one.</span><b id="nick-g" aria-hidden="true" hidden></b></p><p class="err" id="nick-e"></p><div id="styles" role="group" aria-labelledby="wh-t" hidden><p class="hint"><span id="wh-t">Want more of a certain style?</span> <button type="button" id="wh-back" hidden></button></p><div class="ch c4 moods"><button type="button" data-mood="Mysterious" aria-pressed="false">Mysterious</button><button type="button" data-mood="Playful" aria-pressed="false">Playful</button><button type="button" data-mood="Dangerous" aria-pressed="false">Dangerous</button><button type="button" data-mood="Regal" aria-pressed="false">Regal</button></div></div><p class="sr" role="status" id="wh-s"></p></div>
+<div class="q name"><label for="nick">Your name in the House</label><p class="hint" id="nick-h">Leave your real name at the door.</p><div class="row"><input id="nick" name="nick" type="text" placeholder="e.g. Velvet" required maxlength="20" aria-describedby="nick-h nick-i nick-e" autocomplete="off" autocapitalize="words" spellcheck="false"><button type="button" id="magic" aria-expanded="false" aria-controls="styles"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3c.9 5.6 2.9 7.6 8.500 8.500-5.600.9-7.600 2.900-8.500 8.500-.9-5.600-2.900-7.600-8.500-8.500C8.100 10.600 10.100 8.600 11 3z"/><path d="M19.500 2.500c.3 1.700.8 2.200 2.500 2.500-1.700.3-2.200.8-2.500 2.500-.3-1.700-.8-2.200-2.500-2.500 1.700-.3 2.200-.8 2.500-2.500z"/></svg><span>Inspire me</span></button></div><p class="hello"><span id="nick-i">Once given, it can never be changed.</span><b id="nick-g" aria-hidden="true" hidden></b></p><p class="err" id="nick-e"></p><div id="styles" role="group" aria-labelledby="wh-t" hidden><p class="hint"><span id="wh-t">Want more of a certain style?</span> <button type="button" id="wh-back" hidden></button></p><div class="ch c4 moods"><button type="button" data-mood="Mysterious" aria-pressed="false">Mysterious</button><button type="button" data-mood="Playful" aria-pressed="false">Playful</button><button type="button" data-mood="Dangerous" aria-pressed="false">Dangerous</button><button type="button" data-mood="Regal" aria-pressed="false">Regal</button></div></div><p class="sr" role="status" id="wh-s"></p></div>
 <div class="q half" id="dob" role="group" aria-labelledby="dob-l"><p class="lab" id="dob-l">Your date of birth</p><p class="hint" id="dob-h">Verified with your ID if an interview is set.</p><div class="dob"><input id="dob-d" name="dob-d" type="text" required maxlength="2" inputmode="numeric" autocomplete="bday-day" placeholder="Day" aria-label="Day" aria-describedby="dob-h dob-e"><input id="dob-m" name="dob-m" type="text" required maxlength="2" inputmode="numeric" autocomplete="bday-month" placeholder="Month" aria-label="Month" aria-describedby="dob-h dob-e"><input id="dob-y" name="dob-y" type="text" required maxlength="4" inputmode="numeric" autocomplete="bday-year" placeholder="Year" aria-label="Year" aria-describedby="dob-h dob-e"></div><p class="err" id="dob-e"></p></div>
 <div class="q half"><label for="area">Where do you live?</label><p class="hint" id="area-h">Optional.</p><select id="area" aria-describedby="area-h" name="area" autocomplete="address-level1"><option value="">Choose an area</option><option>North</option><option>Haifa area</option><option>Sharon</option><option>Tel Aviv area</option><option>Center and Shfela</option><option>Jerusalem area</option><option>South</option></select></div>
 </div>
@@ -952,7 +952,7 @@ const NAMES={
  Regal:{f:'Duchess Contessa Empress Queen Reine Regina Princess Baroness Marquise Countess Sultana Tsarina Infanta Maharani Majesty Highness Madame Mademoiselle Donna Bellezza Cleopatra Nefertiti Theodora Josephine Antoinette Marguerite Guinevere Cordelia Octavia Aurelia Livia Cornelia Lavinia Portia Agrippina Messalina Poppaea Drusilla Faustina Venus Aphrodite Athena Artemis Hera Juno Minerva Psyche Helena Hermia Dubarry Medici Borgia Sforza Montespan Recamier Beatrix Alexandra Anastasia Ekaterina Valentina Angelica Allegra Arabella Bianca Carlotta Cosima Donatella Eleonora Francesca Gabriella Ginevra Graziella Isabella Lucia Ludovica Mirella Ornella Raffaella Simonetta Violante Vittoria Tiara Diadem Pearl Diamante Diva Prima Ballerina Aria Magnolia Camellia Gardenia Amaryllis Orchidea Wisteria Chanel Dior Hermes Givenchy Schiaparelli Lanvin Cartier Boucheron Guerlain Chantilly Champagna Margaux Veuve Clicquot Versailles Celestine Leontine'.split(' '),m:'Baron Marquis Rex King Emperor Count Viscount Earl Lord Sultan Khan Maharaja Pharaoh Caesar Tsar Regent Monarch Sovereign Dauphin Vizier Pasha Emir Consul Senator Ambassador Chancellor Captain Knight Chevalier Cavalier Musketeer Dartagnan Athos Porthos Aramis Lancelot Galahad Gawain Excalibur Leonidas Alexander Darius Xerxes Cyrus Ramses Augustus Aurelius Octavian Hadrian Trajan Cassius Lucius Cicero Nero Antony Brutus Titus Valerian Constantine Maximilian Leopold Ferdinand Frederick Sebastian Augustin Apollo Zeus Adonis Eros Jupiter Poseidon Dionysus Bacchus Helios Atlas Hercules Narcissus Ganymede Hyperion Sterling Knox Sinclair Beaumont Montague Devereux Beauregard Montclair Belmont Fairfax Fitzroy Lafayette Wellington Kensington Windsor Remington Harrington Huntington Lexington Whitmore Vanderbilt Astor Gatsby Bentley Royce Aston Bugatti Maserati'.split(' '),u:'Jewel Royal Noble Crown Throne Scepter Signet Dynasty Legacy Glory Triumph Valor Honor Grace Fortune Treasure Opulence Splendor Platinum Gold Silver Ivory Diamond Emerald Crystal Marble Cameo Gilt Solitaire Bordeaux Burgundy Bollinger Krug Armagnac Caviar Beluga Opera Maestro Virtuoso Symphony Monaco Savoy Ritz Alhambra Palazzo Chateau Manor Ermine Brocade Damask Imperial Majestic Paragon Prestige Haute Couture Vogue Icon'.split(' ')}};
 const HELLO={Mysterious:n=>`Shh, ${n}.`,Playful:n=>`Oh, hello, ${n}.`,Dangerous:n=>`Careful, ${n}.`,Regal:n=>`We bow, ${n}.`};
 const nick=$('#nick'),star=$('#magic'),wb=$('#wh-back'),bag={};let own='',mood='',mine=true,full='',tick=0,turns=0;
-const greet=()=>{const v=nick.value.trim(),g=$('#nick-g');$('#nick-i').hidden=!!v;g.hidden=!v;g.textContent=v?(!mine&&HELLO[mood]||(n=>`Enchanted, ${n}.`))(v):''};
+const greet=()=>{const v=nick.value.trim(),g=$('#nick-g');g.hidden=!v;g.textContent=v?(!mine&&HELLO[mood]||(n=>`Enchanted, ${n}.`))(v):''};
 /* the whole name is kept even if they move on mid-whisper */
 const settle=()=>{if(!full)return;clearInterval(tick);nick.value=full;full='';greet();save()};
 /* the names follow the gender they chose; no answer yet, or Other, draws from all */
@@ -967,7 +967,7 @@ const whisper=()=>{settle();if(mine&&nick.value.trim())own=nick.value.trim();min
  say('nick-e','',nick);$('#wh-s').textContent='The House whispers: '+n;
  wb.hidden=!own;wb.textContent=own?`Or go back to ${own}`:'';
  full=n;if(calm)return settle();
- $('#nick-g').hidden=true;$('#nick-i').hidden=true;let c=0;nick.value='';tick=setInterval(()=>{nick.value=n.slice(0,++c);if(c>=n.length)settle()},45)};
+ $('#nick-g').hidden=true;let c=0;nick.value='';tick=setInterval(()=>{nick.value=n.slice(0,++c);if(c>=n.length)settle()},45)};
 f.addEventListener('click',e=>{const b=e.target.closest('[data-mood]');
  if(b){settle();mood=b.dataset.mood;return whisper()}
  if(e.target.closest('#magic'))return whisper();settle();
