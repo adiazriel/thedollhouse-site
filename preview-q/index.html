@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>The Dollhouse · Request to join</title>
 <meta name="robots" content="noindex,nofollow">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -274,13 +274,6 @@ html:has(#code[open]){overflow:hidden}
  background:linear-gradient(var(--blush),var(--blush)) center/20px 1.5px no-repeat,linear-gradient(var(--blush),var(--blush)) center/1.5px 20px no-repeat;rotate:45deg}
 .x:hover{background-color:#f6d9cc14}
 .x:focus-visible{outline:2px solid var(--blush);outline-offset:0}
-@media(max-width:719px){
- #code{width:100%;height:100%;max-height:none;border:0;border-radius:0}
- .code-in{padding:24px 24px 40px}
- .x{top:12px;right:12px}
- .code li{grid-template-columns:56px 1fr;padding-block:11px 12px}
- .code-ok{width:100%}
-}
 .code-end{margin-top:32px;font-size:16px;line-height:24px;color:var(--brass);min-height:24px}
 .code-end+.code-ok{margin-top:16px}
 /* opening page directions (preview only) */
@@ -308,7 +301,6 @@ body:has(.cover.on) .optbar{display:flex}
 .optbar button[aria-pressed=true]{background:var(--brass);color:#12040a}
 .optbar button:focus-visible{outline:2px solid var(--blush);outline-offset:2px}
 @media(max-width:719px){
- .cover .lead{font-size:18px;line-height:28px}
  .cards,.steps{grid-template-columns:1fr;gap:12px}
  .cards li,.steps li{display:grid;grid-template-columns:32px 1fr;column-gap:16px;align-items:start;padding:16px}
  .cards h3,.steps h3{margin-top:2px;font-size:19px;line-height:26px}
@@ -335,8 +327,7 @@ body[data-opt=ref] .cover .btn~.small{margin-top:16px}
  .glance{grid-template-columns:1fr;row-gap:16px}
  .path{grid-template-columns:1fr;row-gap:16px}
  .path li{grid-template-columns:32px 1fr;column-gap:0}
- .path li i{grid-row:1/3}
- body[data-opt=ref] .cover>.pic{width:144px;height:140px;margin-bottom:8px}}
+ .path li i{grid-row:1/3}}
 /* Refined opening, pass two: the journey */
 .cover h2.next-r{margin:40px 0 0;font:500 13px/20px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--brass)}
 .journey{position:relative;display:grid;grid-template-columns:repeat(3,1fr);column-gap:24px;margin:16px 0 0;padding:0;list-style:none}
@@ -359,18 +350,13 @@ body[data-opt=ref] .cover .btn{margin-top:48px}
  .journey{column-gap:16px}
  .journey b{margin-top:14px;font-size:16px;line-height:22px}
  .journey .d{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
- body[data-opt=ref] .cover .btn{margin-top:32px}
- body[data-opt=ref] .cover>.pic{width:112px;height:108px;margin-bottom:0}
  .more{margin-top:48px}}
-@media(max-width:374px){.journey{column-gap:12px}.journey b{font-size:15px;line-height:20px}.cover .lead{font-size:17px;line-height:26px}}
+@media(max-width:374px){.journey{column-gap:12px}.journey b{font-size:15px;line-height:20px}}
 /* v62: points above the button, journey below */
 .v-ref .glance{margin-top:32px}
 .more>.next-r:first-child{margin-top:0}
 .more{margin-top:56px}
 @media(max-width:719px){
- .v-ref .glance{grid-template-columns:1fr 1fr;column-gap:16px;row-gap:12px;margin-top:24px}
- body[data-opt=ref] .cover .btn{margin-top:28px}
- .v-ref .glance b{font-size:17px;line-height:22px}
  .v-ref .glance span{font-size:13px;line-height:18px}
  .more{margin-top:48px}}
 .note+.qs>.q:first-child{margin-top:32px}
@@ -386,10 +372,6 @@ body[data-opt=ref] .cover .btn{margin-top:48px}
 .vals p{padding-block:12px 16px;font-size:18px;line-height:24px}
 .vals span{margin-top:2px;font-size:14px;line-height:20px}
 .vals+.q{margin-top:16px}
-@media(max-width:719px){
- .ch.agree label{padding:14px 16px}
- .agree-foot{padding:12px 16px 14px 46px}
- .vals p{padding-block:10px 12px;font-size:17px;line-height:22px}}
 /* v65: one rhythm for every chapter */
 .q,.vals{margin-top:48px}
 h2+.note,h2+.qs>.note:first-child{margin-top:16px}
@@ -409,12 +391,6 @@ h2+.q,h2+.qs>.q:first-child,h2+.qs>.vals:first-child{margin-top:40px}
 .nav{margin-top:56px}
 .pv{margin-top:32px}
 @media(min-width:720px){h2+.qs>.half:first-child+.half{margin-top:40px}}
-@media(max-width:719px){
- .q,.vals{margin-top:40px}
- h2+.q,h2+.qs>.q:first-child,h2+.qs>.vals:first-child,.note+.q,.note+.qs>.q:first-child,.qs>.note+.q,.q.name+.q,.q.name+.q+.q{margin-top:32px}
- .vals+.q{margin-top:24px}
- .nav{margin-top:48px}
- .pv{margin-top:24px}}
 /* v67: photo actions as icons */
 .acts{left:auto;right:8px;top:auto;bottom:8px;gap:8px;flex-direction:row}
 .acts button{flex:none;display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid #e6b27466;border-radius:50%;background:#12040acc;color:var(--blush);transition:border-color .2s,background-color .2s,color .2s}
@@ -427,13 +403,11 @@ h2+.q,h2+.qs>.q:first-child,h2+.qs>.vals:first-child{margin-top:40px}
 .vals{column-gap:32px}
 .vals p{padding-block:16px 20px;border-top-color:#e6b2744d;font:500 18px/26px var(--sans);font-variation-settings:normal;letter-spacing:0;color:var(--blush)}
 .vals span{margin-top:2px;font:400 16px/24px var(--sans);color:var(--soft)}
-@media(max-width:719px){.vals p{padding-block:14px 16px;font-size:17px;line-height:24px}}
 /* v71: readable House Code */
 .code li{grid-template-columns:56px 1fr;padding-block:20px 24px;border-top-color:#e6b2744d}
 .code i{font:500 14px/26px var(--sans);font-variation-settings:normal;letter-spacing:.08em;color:var(--brass)}
 .code h3{font:500 18px/26px var(--sans);font-variation-settings:normal;letter-spacing:0;color:var(--blush)}
 .code p{margin-top:4px;font-size:16px;line-height:24px}
-@media(max-width:719px){.code li{grid-template-columns:44px 1fr;padding-block:16px 20px}.code h3{font-size:17px;line-height:24px}.code i{line-height:24px}}
 /* v72: Bodoni only for titles */
 .glance b,.path b{font:500 17px/24px var(--sans);font-variation-settings:normal;color:var(--blush)}
 .journey b{font:500 18px/26px var(--sans);font-variation-settings:normal;color:var(--blush)}
@@ -456,34 +430,16 @@ h2+.q,h2+.qs>.q:first-child,h2+.qs>.vals:first-child{margin-top:40px}
 .hb:hover{color:var(--brass)}
 .hb:focus-visible{outline:2px solid var(--blush);outline-offset:-2px}
 @media(min-width:1024px){.hb{display:none!important}}
-/* v75: tighter options on phones */
-@media(max-width:719px){
- .tags{gap:6px}
- .tags label{padding:0 10px;font-size:15px;line-height:22px}
- .ch label,.ch label:has([type=radio]){font-size:15px;line-height:22px}
- .ch label:has([type=radio]){padding-inline:8px}
- .ch.pairs label{padding-inline:10px}}
-@media(max-width:374px){.tags label{padding:0 9px}}
 /* v76: capsules for what you tap */
 .tags label,.ch:not(.agree) label,.moods button,#magic{border-radius:999px}
 .tags label{padding:0 18px}
 .ch:not(.agree) label:has([type=radio]){padding-inline:14px}
 .ch.pairs label{padding-inline:16px}
 .tags label:has(:focus-visible),.ch:not(.agree) label:has(:focus-visible){outline-offset:3px}
-@media(max-width:719px){
- .tags label{padding:0 11px}
- .ch:not(.agree) label:has([type=radio]){padding-inline:10px}
- .ch.pairs label{padding-inline:12px}}
-@media(max-width:374px){.tags label{padding:0 10px}}
 /* v77: smaller tags from 720px */
 @media(min-width:720px){.tags label{height:40px;padding:0 16px;font-size:15px;line-height:22px}}
 /* v78: the last pair of drawn-to answers on its own line */
 .tags-end{display:flex;flex-wrap:wrap;gap:inherit;flex-basis:100%}
-/* v79: tighter capsules on phones */
-@media(max-width:719px){
- .tags label{height:40px}
- .ch:not(.agree) label,.ch:not(.agree) label:has([type=radio]){min-height:40px;padding-block:8px}
- .moods button{height:40px}}
 /* v80: removal note outside the box */
 .ch.agree~.agree-note{margin-top:16px}
 .ch.agree~.agree-note+.small{margin-top:4px}
@@ -514,7 +470,6 @@ main>form{padding-bottom:0}
 .done .more{margin-top:48px}
 .done .next-r{margin:0;font:500 13px/20px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--brass)}
 .done .journey .d{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal}
-@media(max-width:719px){.done .more{margin-top:40px}.done .journey .d{font-size:13px;line-height:18px}}
 /* v88: four steps on the received page */
 .done .journey{grid-template-columns:repeat(4,1fr)}
 .done .journey li:nth-child(4){animation-delay:1.45s}
@@ -530,6 +485,73 @@ main>form{padding-bottom:0}
 .done .journey{grid-template-columns:repeat(3,1fr)}
 .done .j-note{margin-top:32px;font-size:15px;line-height:22px;color:var(--blush)}
 @media(max-width:719px){.done .journey{grid-template-columns:1fr}.done .j-note{margin-top:24px}}
+@media(width < 720px){
+ html{scrollbar-gutter:auto;scroll-padding-top:calc(68px + env(safe-area-inset-top))}
+ body{font-size:15px;line-height:24px}
+ .wrap{--gutter-left:max(20px,env(safe-area-inset-left));--gutter-right:max(20px,env(safe-area-inset-right));
+  width:100%;padding:0 var(--gutter-right) calc(32px + env(safe-area-inset-bottom)) var(--gutter-left)}
+ .top,.prog{position:sticky;z-index:30;margin-left:calc(-1 * var(--gutter-left));margin-right:calc(-1 * var(--gutter-right));
+  background-color:rgba(18,4,10,.88);backdrop-filter:blur(12px)}
+ .top{top:0;height:calc(54px + env(safe-area-inset-top));padding:env(safe-area-inset-top) var(--gutter-right) 0 var(--gutter-left)}
+ .prog{top:calc(54px + env(safe-area-inset-top));height:2px;background-image:linear-gradient(#e6b27433,#e6b27433)}
+ .step{margin:24px 0 6px;font:600 12px/18px var(--sans);letter-spacing:.08em;text-transform:uppercase}
+ .step:not(:empty)+form>section.on{padding-top:0}
+ h1{font-size:32px;line-height:38px;letter-spacing:-.01em}
+ h2{font-size:28px;line-height:34px;letter-spacing:-.01em}
+ .intro,.note{font-size:15px;line-height:24px}
+ .q,.vals,.q.name+.q,.q.name+.q+.q{margin-top:28px}
+ h2+.q,h2+.qs>.q:first-child,h2+.qs>.vals:first-child,.note+.q,.note+.qs>.q:first-child,.qs>.note+.q,.vals+.q{margin-top:24px}
+ .q>label,.q>legend,.lab{font:600 16px/22px var(--sans);color:var(--blush)}
+ .hint{margin-top:4px;font:400 14px/20px var(--sans);color:var(--soft)}
+ .q>input,.q>textarea,.q>select,.row,.dob,.q .ch,.q .tags{margin-top:10px}
+ .q :is(.row,.dob)>input,.q>input,.q>textarea,.q>select{min-height:48px;padding:12px 14px;border-radius:10px;background-color:rgba(246,217,204,.05);font-size:16px;line-height:22px}
+ .q>textarea{min-height:96px}
+ .q>select{padding-right:44px}
+ .row input:placeholder-shown{font-size:16px;line-height:22px}
+ .q :is(.row,.dob)>input:focus,.q>input:focus,.q>textarea:focus,.q>select:focus{border-color:var(--brass);box-shadow:0 0 0 3px #e6b27429}
+ .q :is(.row,.dob)>input[aria-invalid=true],.q>:is(input,textarea,select)[aria-invalid=true]{border-color:var(--err)}
+ .tags,.ch:not(.agree){gap:8px}
+ .tags label,.ch:not(.agree) label,.ch:not(.agree) label:has([type=radio]),.moods button{
+  height:auto;min-height:44px;padding:10px 14px;gap:8px;font:500 15px/22px var(--sans);overflow-wrap:anywhere}
+ .ch.pairs label{max-width:100%}
+ .nav{margin-top:32px}
+ .nav .btn.back{display:none}
+ .btn.go,.cover .btn{width:100%;height:auto;min-height:52px;border:0;border-radius:999px;background:var(--brass);
+  color:var(--night);font-size:16px;font-weight:600;letter-spacing:0;white-space:normal}
+ .btn.go:not(:disabled):hover,.cover .btn:hover{background:#f3c790}
+ :is(.btn.go,.cover .btn) .k{flex:none;stroke:currentColor}
+ .pv{margin-top:16px}
+ .cover,.done{padding-top:20px}
+ .cover>.pic,.done>.pic{width:104px;height:104px;margin-bottom:8px}
+ .cover h1,.done h2{text-align:center}
+ .cover .lead{font-size:16px;line-height:24px}
+ .v-ref .glance{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+ .glance li{padding:14px;border:1px solid #e6b27438;border-radius:12px;background:var(--fill)}
+ .v-ref .glance b{font-weight:600}
+ .cover .btn,body[data-opt=ref] .cover .btn{margin-top:24px}
+ .done .more{margin-top:32px}
+ .done .journey b{font-weight:600}
+ .ph{gap:12px;margin-top:12px}
+ .ph label{border-radius:12px}
+ .slot .empty{row-gap:6px}
+ .acts button{width:44px;height:44px}
+ .vals{grid-template-columns:1fr}
+ .vals p{padding-block:12px;font:600 16px/22px var(--sans)}
+ .vals span{font-size:14px;line-height:20px}
+ .q .ch.agree{margin-top:0;border-radius:12px}
+ .ch.agree label{min-height:44px;padding:16px;font-size:15px;line-height:22px}
+ .ch.agree label:first-child{border-radius:12px 12px 0 0}
+ .ch.agree label:last-child{border-radius:0 0 12px 12px}
+ #code{width:calc(100% - 24px);max-height:calc(100dvh - max(24px,env(safe-area-inset-top)) - env(safe-area-inset-bottom));
+  inset:auto 0 0;margin:0 auto;border-radius:16px}
+ .code-in{padding:24px 20px calc(24px + env(safe-area-inset-bottom))}
+ .x{top:12px;right:12px}
+ .code{margin-top:24px}
+ .code li{grid-template-columns:36px minmax(0,1fr);padding-block:12px 14px}
+ .code h3{font-size:16px;line-height:22px}
+ .code i,.code p{font-size:14px;line-height:20px}
+ .code-ok{width:100%}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
