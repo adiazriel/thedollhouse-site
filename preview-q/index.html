@@ -791,8 +791,10 @@ const put=(slot,file)=>{const name=slot.dataset.name,inp=slot.querySelector('inp
   .then(()=>slot.querySelector('img')===img?shrink(file):null);return ''};
 const putFiles=(i,files)=>{if(!files.length)return;
  const order=[...slots.slice(i),...slots.slice(0,i)].filter((slot,k)=>k===0||!slot.classList.contains('has'));
- const errors=files.slice(0,order.length).map((file,k)=>put(order[k],file));
- phE.textContent=errors.find(Boolean)||(files.length>order.length?'Only four photos fit. The rest were left out.':'')};
+ let k=0,firstErr='',extra=false;
+ for(const file of files){if(k>=order.length){extra=true;break}
+  const err=put(order[k],file);if(err){if(!firstErr)firstErr=err}else k++}
+ phE.textContent=firstErr||(extra?'Only four photos fit. The rest were left out.':'')};
 slots.forEach((slot,i)=>{const inp=slot.querySelector('input');
  inp.addEventListener('change',()=>putFiles(i,[...inp.files]));
  slot.querySelector('.del').addEventListener('click',()=>{clear(slot);phE.textContent='';inp.focus()});
