@@ -901,13 +901,16 @@ const go=(n,s,dir)=>{if(!phone()){show(n,s);return Promise.resolve()}
  const b=document.body.classList,wait=ms=>new Promise(r=>setTimeout(r,ms)),c=calm?'fade':dir<0?'in-b':'in-f';busy=true;
  return(calm?Promise.resolve():(b.add(dir<0?'out-b':'out-f'),wait(180))).then(()=>{b.remove('out-f','out-b');show(n,s);b.add(c);return wait(calm?150:480)}).then(()=>b.remove(c)).finally(()=>{busy=false})};
 /* phones: every step is an entry in the browser's history, so its Back button walks one step back too */
-const sync=()=>{if(cur>LAST||!phone()||busy)return;const i=Math.min(history.state?.i||0,reach),c=at(cur,st),done=walk;walk=null;
+/* entries left by an earlier visit, and every entry once the request is sent, are stepped over on the way out */
+const SID=Date.now().toString(36);history.replaceState({i:0,k:SID},'');
+const sync=()=>{if(!phone())return;const h=history.state;if(cur>LAST||h?.k!==SID)return history.back();if(busy)return;
+ const i=Math.min(h?.i||0,reach),c=at(cur,st),done=walk;walk=null;
  if(i===c)return done?.();go(...SEQ[i],i<c?-1:1).then(()=>{done?.();sync()})};
 addEventListener('popstate',sync);
 const move=(n,s)=>{if(!phone()){show(n,s);return Promise.resolve()}
  const c=at(cur,st),to=at(n,s);
- if(to<c&&history.state?.i===c)return new Promise(r=>{walk=r;history.go(to-c);setTimeout(()=>{if(walk===r){walk=null;history.replaceState({i:to},'');go(n,s,-1).then(r)}},1000)});
- if(to>c&&n<=LAST)for(let i=c+1;i<=to;i++)history.pushState({i},'');else history.replaceState({i:to},'');
+ if(to<c&&history.state?.i===c)return new Promise(r=>{walk=r;history.go(to-c);setTimeout(()=>{if(walk===r){walk=null;history.replaceState({i:to,k:SID},'');go(n,s,-1).then(r)}},1000)});
+ if(to>c&&n<=LAST)for(let i=c+1;i<=to;i++)history.pushState({i,k:SID},'');else history.replaceState({i:to,k:SID},'');
  return go(n,s,to<c?-1:1)};
 const advance=btn=>{if(busy||walk||btn.disabled||cur>LAST)return;const p=phone();
  if(cur===0){const to=resume?[back,p?Math.min(backSt,stepsIn(back)):1]:[1,1];resume=false;return move(...to)}
