@@ -488,7 +488,7 @@ main>form{padding-bottom:0}
 @media(width < 720px){
  html{scrollbar-gutter:auto;scroll-padding-top:calc(68px + env(safe-area-inset-top))}
  body{font-size:15px;line-height:24px}
- .wrap{--gutter-left:max(20px,env(safe-area-inset-left));--gutter-right:max(20px,env(safe-area-inset-right));
+ .wrap{--gutter:28px;--gutter-left:max(var(--gutter),env(safe-area-inset-left));--gutter-right:max(var(--gutter),env(safe-area-inset-right));
   width:100%;padding:0 var(--gutter-right) calc(32px + env(safe-area-inset-bottom)) var(--gutter-left)}
  .top,.prog{position:sticky;z-index:30;margin-left:calc(-1 * var(--gutter-left));margin-right:calc(-1 * var(--gutter-right));
   background-color:rgba(18,4,10,.88);backdrop-filter:blur(12px)}
@@ -551,6 +551,10 @@ main>form{padding-bottom:0}
  .code h3{font-size:16px;line-height:22px}
  .code i,.code p{font-size:14px;line-height:20px}
  .code-ok{width:100%}
+}
+@media(max-width:359px){
+ .wrap{--gutter:24px}
+ .ch.c3 label:has([type=radio]){padding-inline:10px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
