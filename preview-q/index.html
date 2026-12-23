@@ -812,7 +812,7 @@ const cond=()=>$$('[data-if]').forEach(el=>{const on=el.dataset.if.split('&').ev
 
 /* autosave: on this device, as they type */
 let t=0;
-const save=()=>{const d={cur,far,st,ch8:1};for(const el of f.elements){if(!el.name||el.type==='file')continue;
+const save=()=>{if(cur>LAST)return;const d={cur,far,st,ch8:1};for(const el of f.elements){if(!el.name||el.type==='file')continue;
  if(el.type==='radio'){if(el.checked)d[el.name]=el.value}else if(el.type==='checkbox'){(d[el.name]??=[]);if(el.checked)d[el.name].push(el.value||'on')}else d[el.name]=el.value}
  localStorage.setItem(KEY,JSON.stringify(d));const s=$('#save');s.classList.add('on');clearTimeout(t);t=setTimeout(()=>s.classList.remove('on'),1600)};
 const load=()=>{let d;try{d=JSON.parse(localStorage.getItem(KEY))}catch(_){}if(!d)return 0;
@@ -937,7 +937,7 @@ const collect=async()=>{const answers=[];
  return {nick:$('#nick').value.trim(),answers,photos}};
 const send=async btn=>{btn.disabled=true;$('#next-t').textContent='Sending…';$('#send-e').textContent='';
  try{const r=await fetch(SEND_TO,{method:'POST',body:JSON.stringify(await collect())});const j=await r.json();if(!j.ok)throw 0;
-  $('#bar').style.width='100%';await go(LAST+1,1,1);localStorage.removeItem(KEY)}
+  $('#bar').style.width='100%';localStorage.removeItem(KEY);await go(LAST+1,1,1);localStorage.removeItem(KEY)}
  catch(_){$('#next-t').textContent='Send my request';$('#send-e').textContent='Your request could not be sent just now. Your answers are kept here, so please try again in a moment.'}
  finally{btn.disabled=false}};
 $('#hback').addEventListener('click',()=>{if(busy||walk||cur<1||cur>LAST)return;if(phone())move(...SEQ[at(cur,st)-1]);else show(cur-1)});
