@@ -76,8 +76,12 @@ with sync_playwright() as p:
     s=pg.evaluate("[document.querySelector('#abroad').value,document.querySelector('#abroad-v').value,document.querySelector('#abroad-e').textContent]")
     ok(s==['Portu','','Please choose a country from the list.'],'unlisted text stays, is not saved, and the error shows',s)
     ok('Portu' not in (pg.evaluate("localStorage.getItem('dh-questionnaire-v2')") or ''),'unlisted text is not in the draft')
+    # every code is the country's current two-letter code: the browser knows a name for each
+    import re;codes=[x[:2] for x in re.search(r"const LANDS='([^']+)'",open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','index.html'),encoding='utf-8').read()).group(1).split('|')]
+    bad=pg.evaluate("l=>{const d=new Intl.DisplayNames('en',{type:'region'});return l.filter(c=>{try{return d.of(c)===c}catch(_){return true}})}",codes)+([] if len(set(codes))==242 else ['count'])
+    ok(not bad,'every country carries its current two-letter code',bad)
     # autofill: a name or a two-letter code, with no typing
-    for q,want in (('Portugal','Portugal'),('PT','Portugal'),('us','United States'),('IL','')):
+    for q,want in (('Portugal','Portugal'),('PT','Portugal'),('us','United States'),('DE','Germany'),('vn','Vietnam'),('IL','')):
         pg.evaluate("v=>{const i=document.querySelector('#abroad');i.value=v;i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}))}",q);pg.wait_for_timeout(200)
         s=pg.evaluate("document.querySelector('#abroad-v').value");ok(s==want,'autofill '+q,s)
     pg.evaluate("v=>{const i=document.querySelector('#abroad');i.value=v;i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}))}",'Portugal')

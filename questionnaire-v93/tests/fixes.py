@@ -204,10 +204,19 @@ with sync_playwright() as p:
     ok(pg.evaluate("[...document.querySelectorAll('#email,#phone,#social,#tg,#w-email,#abroad,#dob-d')].every(x=>!x.hasAttribute('dir'))"),'other fields are untouched');c.close()
 
     # 6. site storage is blocked: the form works to the end
-    c,pg=ctx(storage=False);start(pg);to_photos(pg);photos(pg);to_send(pg)
+    c,pg=ctx(storage=False);start(pg)
+    pg.evaluate("{const e=document.querySelector('#nick');e.value='Silk';e.dispatchEvent(new InputEvent('input',{bubbles:true}))}");pg.wait_for_timeout(150)
+    ok(not pg.evaluate("document.querySelector('#save').classList.contains('on')"),'with storage blocked nothing says the answers were saved')
+    to_photos(pg);photos(pg);to_send(pg)
     ok(pg.evaluate("document.querySelector('[name=ok2]').checked"),'the House Code can be accepted without storage')
     send(pg);pg.wait_for_function("document.querySelector('section.on').dataset.ch==='9'",timeout=15000)
     ok(len(c.sent)==1 and len(json.loads(c.sent[0])['id'])>=32 and len(json.loads(c.sent[0])['answers'])>10 and not pg.errs,'with storage blocked the request is sent whole and no page error appears',pg.errs[:3]);c.close()
+    # 7. a photo removed while its replacement is still being reduced stays removed
+    c,pg=ctx();start(pg);to_photos(pg);photos(pg)
+    pg.set_input_files('[name=ph1]',[F('late.jpg',padded(12,4000,3000))]);pg.evaluate("document.querySelector('.slot .del').click()")
+    pg.wait_for_function("!document.querySelector('.slot.busy')",timeout=60000);pg.wait_for_timeout(300)
+    r=pg.evaluate("(()=>{const s=document.querySelector('.slot');return[s.classList.contains('has'),!!s.ready,!!s.querySelector('img')]})()")
+    ok(r==[False,False,False],'a frame emptied during the reduction stays empty',r);c.close()
     b.close()
 os.makedirs('out',exist_ok=True);json.dump(out,open(f'out/fixes-{ENG}-{SIZE}.json','w'),indent=1,ensure_ascii=False)
 print('fixes',ENG,SIZE,'checks',out['checks'],'fail',len(out['fail']),out['info'])
