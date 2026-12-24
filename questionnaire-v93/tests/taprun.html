@@ -1,0 +1,6 @@
+<!doctype html><title>tap</title><body style="margin:0;background:#555"><script>
+const P=new URLSearchParams(location.search),jobs=(P.get('j')||'').split(',').map(x=>x.split('x'));window.OUT={};
+/* a test page: it empties the saved draft, so it runs on a test machine only */
+(async()=>{if(!/^(localhost|127\.0\.0\.1)$/.test(location.hostname))throw Error('tests only');for(const[d,w,h,k]of jobs){localStorage.clear();const f=document.createElement('iframe');f.style.cssText=`width:${w}px;height:${h}px;border:0`;f.src='/'+d+'/?r='+Date.now();document.body.replaceChildren(f);await new Promise(r=>f.onload=r);await new Promise(r=>setTimeout(r,1500));
+const s=f.contentDocument.createElement('script');s.src='/taptest.js?'+Date.now();await new Promise(r=>{s.onload=r;f.contentDocument.head.append(s)});try{OUT[d+' '+w+'x'+h]=await f.contentWindow.runTap(+k)}catch(e){OUT[d+w]=String(e.stack)}}OUT.done=1})()
+</script></body>

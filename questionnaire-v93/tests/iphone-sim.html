@@ -1,0 +1,51 @@
+<!doctype html><body style="margin:0"><script>
+/* a test page: it empties the saved draft, so it runs on a test machine only */
+(async()=>{if(!/^(localhost|127\.0\.0\.1)$/.test(location.hostname))throw Error('tests only');const g=k=>new URLSearchParams(location.search).get(k),W=ms=>new Promise(r=>setTimeout(r,ms));localStorage.clear();
+const f=document.createElement('iframe');f.style.cssText=`width:${g('w')}px;height:${g('h')}px;border:0`;f.src='/'+g('d')+'/index.html?x='+Date.now();document.body.append(f);await new Promise(r=>f.onload=r);await W(1300);
+const w=f.contentWindow,d=w.document,V=w.visualViewport,K=+g('k'),BAR=+g('bar');const err=[];w.addEventListener('error',e=>err.push(e.message));let up=false;
+Object.defineProperty(V,'height',{configurable:true,get:()=>up?K:w.innerHeight});const clear=K-BAR;
+/* measured on the owner's iPhone: rectangles count from scrollY, while visualViewport.offsetTop follows scrollY too, up to the height of the keyboard */
+if(BAR)Object.defineProperty(V,'offsetTop',{configurable:true,get:()=>up?Math.min(w.scrollY,w.innerHeight-K):0});
+/* like the iPhone: when a covered field is focused, the phone scrolls it to the middle of the free part by itself */
+/* the phone looks at where the field will be, not at where the slide has drawn it so far */
+const phoneScroll=()=>{const a=d.activeElement,b=a.getBoundingClientRect(),by=new w.DOMMatrix(w.getComputedStyle(d.body).transform).m42,r={top:b.top-by,bottom:b.bottom-by,height:b.height};if(a.matches('input,textarea')&&(r.bottom>K||r.top<0)){w.scrollBy({top:r.top+r.height/2-K/2,behavior:'smooth'});return true}return false};
+const T='input:not([type=radio],[type=checkbox],[type=file],[type=hidden]),textarea';
+const shut=()=>{d.activeElement.blur();up=false;V.dispatchEvent(new Event('resize'))};
+/* desktop WebKit cannot construct touches: there the same events are plain events carrying the same fields */
+const mkT=i=>{try{return new w.Touch(i)}catch(_){return i}},mkE=(n,i)=>{try{return new w.TouchEvent(n,i)}catch(_){const e=new w.Event(n,i);for(const k of ['touches','changedTouches'])Object.defineProperty(e,k,{value:i[k]});return e}};
+const tap=el=>{const r=el.getBoundingClientRect(),t=mkT({identifier:1,target:el,clientX:r.left+9,clientY:r.top+9}),o={bubbles:true,cancelable:true};
+ el.dispatchEvent(mkE('touchstart',{...o,touches:[t],changedTouches:[t]}));let own=false;d.addEventListener('focus',()=>{own=phoneScroll()},{capture:true,once:true});const e=mkE('touchend',{...o,touches:[],changedTouches:[t]});el.dispatchEvent(e);
+ if(!e.defaultPrevented)el.focus({preventScroll:true});el.dispatchEvent(new w.FocusEvent('focusin',{bubbles:true}));
+ if(!up)setTimeout(()=>{up=true;own=phoneScroll()||own;V.dispatchEvent(new Event('resize'))},280);return()=>own};
+const watch=async(el,go,ms=1900)=>{const p=[Math.round(el.getBoundingClientRect().top)];let on=true;const loop=()=>{if(!on)return;p.push(Math.round(el.getBoundingClientRect().top));requestAnimationFrame(loop)};const own=go();requestAnimationFrame(loop);await W(ms);on=false;
+ const s=p.slice(1).map((v,i)=>v-p[i]);let turns=0,last=0,starts=0,idle=9;for(const v of s){if(v){if(last&&Math.sign(v)!==last)turns++;if(idle>3)starts++;last=Math.sign(v);idle=0}else idle++}
+ return{way:p[p.length-1]-p[0],turns,starts,...(turns||starts>1?{frames:p.join(' ')}:{}),phoneMoved:own?own():false}};
+const out=[],q=s=>d.querySelector(s),box=e=>{const b=e.getBoundingClientRect();return[Math.round(b.top),Math.round(b.bottom)]};
+q('#nav [data-next]').click();await W(1300);
+if(!q('#nick').offsetParent)throw Error('PAGE DID NOT START '+err);
+const n=q('#nick'),PART=g('part');let m;if(PART==='n'){
+m=await watch(n,()=>tap(n));out.push(['name tap',JSON.stringify(m),'field',box(n),'question',box(n.closest('.q')),'clear to',clear].join(' '));
+m=await watch(n,()=>{q('#magic').click()},1700);out.push(['star, keyboard open',JSON.stringify(m),'field',box(n),'options',box(q('#styles')),box(q('#styles'))[1]<=clear&&box(n)[0]>=0?'OK':'HIDDEN'].join(' '));
+m=await watch(n,()=>{q('.moods button').click()},1700);out.push(['style chosen',JSON.stringify(m),'field',box(n)].join(' '));
+m=await watch(n,()=>{shut()},1900);out.push(['keyboard closes',JSON.stringify(m),'field',box(n)].join(' '));
+n.setSelectionRange(0,0);m=await watch(n,()=>tap(n));out.push(['tap again',JSON.stringify(m),'field',box(n),'options',box(q('#styles'))].join(' '));out.push('cursor at the end of the name: '+(n.value&&n.selectionStart===n.value.length?'OK':'WRONG '+n.selectionStart+' of '+n.value.length));shut();await W(1900)}else if(PART==='c'){
+ for(let k=0;k<8&&!q('#area').offsetParent;k++){q('#nav [data-next]').click();await W(1100)}
+ const a=q('#area');a.value='Outside Israel';for(const e of ['input','change'])a.dispatchEvent(new Event(e,{bubbles:true}));await W(1500);
+ const x=q('#abroad'),L=q('#abroad-b');m=await watch(x,()=>tap(x));out.push('country tap '+JSON.stringify(m)+' field '+box(x)+' clear '+clear+' type '+x.tagName);
+ for(const v of ['u','fr','united k','zzz']){m=await watch(x,()=>{x.value=v;x.dispatchEvent(new w.InputEvent('input',{bubbles:true,inputType:'insertText'}))},1500);
+  out.push(`typed "${v}" `+JSON.stringify(m)+' field '+box(x)+' list '+box(L)+' '+(box(L)[1]<=clear&&box(x)[0]>=0?'OK':'HIDDEN')+' '+[...L.querySelectorAll('li')].slice(0,4).map(z=>z.textContent).join(', ')+(L.querySelector('#abroad-n:not([hidden])')?.textContent||''))}
+ x.value='fr';x.dispatchEvent(new w.InputEvent('input',{bubbles:true,inputType:'insertText'}));await W(900);m=await watch(x,()=>{L.querySelector('li').click();up=false;V.dispatchEvent(new Event('resize'))},1900);
+ out.push('chosen '+x.value+' saved as '+q('#abroad-v').value+' '+JSON.stringify(m)+' field '+box(x));
+}else{
+/* every other text field, chapters 1 to 7 */
+let c=0,bad=[];for(let k=0;k<25;k++){const s=q('section.on');if(s.dataset.ch==='8')break;if(!PART.includes(s.dataset.ch)){q('#nav [data-next]').click();await W(1000);continue}
+ for(const v of ['Yes','Other'])for(const i of [...s.querySelectorAll(`input[value="${v}"]`)].filter(i=>i.closest('label')?.offsetParent&&!i.checked)){i.click();await W(150)}
+ const a=q('#area');if(a.offsetParent){a.value='Outside Israel';for(const e of ['input','change'])a.dispatchEvent(new Event(e,{bubbles:true}));await W(1200)}await W(900);
+ for(const x of [...s.querySelectorAll(T)].filter(x=>x.offsetParent)){for(const mode of ['open','next']){if(mode==='open'&&up){shut();await W(1700)}else if(mode==='next'&&!up)continue;else if(mode==='next')continue;
+  const m=await watch(x,()=>tap(x),1500),b=box(x);c++;if(m.turns||m.starts>1||m.phoneMoved||b[0]<0||b[1]>clear)bad.push(s.dataset.ch+' '+x.id+' '+JSON.stringify(m)+' '+b)}}
+ /* and moving between fields with the keyboard open */
+ for(const x of [...s.querySelectorAll(T)].filter(x=>x.offsetParent)){if(!up||x===d.activeElement)continue;const m=await watch(x,()=>tap(x),1300),b=box(x);c++;if(m.turns||m.starts>1||m.phoneMoved||b[0]<0||b[1]>clear)bad.push('switch '+s.dataset.ch+' '+x.id+' '+JSON.stringify(m)+' '+b)}
+ if(up){shut();await W(1700)}q('#nav [data-next]').click();await W(1300)}
+out.push('part '+PART+': '+c+' taps, problems '+bad.length,...bad)}
+if(err.length)out.push('ERRORS '+JSON.stringify(err));
+await fetch('/RESULT/'+encodeURIComponent(JSON.stringify(out)))})().catch(e=>fetch('/RESULT/'+encodeURIComponent(JSON.stringify([String(e.stack)]))))</script></body>
