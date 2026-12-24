@@ -25,8 +25,8 @@ def rough(ys):
     return None
 U=os.environ.get('V93_URL','http://127.0.0.1:8093/questionnaire-v93/')
 MEASURE="""([q,touched,opened,isErr])=>{const vv=visualViewport,nav=document.querySelector('#nav'),typed='input:not([type=radio],[type=checkbox],[type=file],[type=hidden]),textarea';
- const fixed=!nav.hidden&&nav.getClientRects().length>0&&getComputedStyle(nav).position==='fixed',vb=vv.offsetTop+vv.height-(document.body.classList.contains('kb')&&/iPhone|iPod/.test(navigator.userAgent)?64:0);
- const top=vv.offsetTop+20,end=fixed?Math.min(nav.getBoundingClientRect().top-24,vb-12):vb-12,room=end-top;
+ const fixed=!nav.hidden&&nav.getClientRects().length>0&&getComputedStyle(nav).position==='fixed',vb=(window.__ios?0:vv.offsetTop)+vv.height-(document.body.classList.contains('kb')&&/iPhone|iPod/.test(navigator.userAgent)?64:0);
+ const top=(window.__ios?0:vv.offsetTop)+20,end=fixed?Math.min(nav.getBoundingClientRect().top-24,vb-12):vb-12,room=end-top;
  const vis=x=>x&&!x.hidden&&x.getClientRects().length>0,un=l=>{const r=l.filter(vis).map(x=>x.getBoundingClientRect());return r.length?{top:Math.min(...r.map(x=>x.top)),bottom:Math.max(...r.map(x=>x.bottom))}:null};
  const fol=[...document.querySelectorAll('section.on .q[data-if]')].filter(x=>x!==q&&!x.hidden&&x.dataset.if.split('&').some(c=>q.querySelector('[name="'+c.split('=')[0]+'"]')));
  const all=un([q,...fol]),a=document.activeElement,field=a&&a.matches(typed)&&q.contains(a)?a:null,errs=[...q.querySelectorAll('.err')].filter(x=>x.textContent);
@@ -46,7 +46,7 @@ MEASURE="""([q,touched,opened,isErr])=>{const vv=visualViewport,nav=document.que
   r.ok=core.top>=top-1&&core.bottom<=end+1&&(all.top>=top-1||core.bottom>=end-1.5);return r}
  r.kind='choices';const t=touched&&touched.closest('label,button,select,input'),tr=t&&vis(t)?t.getBoundingClientRect():null;
  r.ok=!!(tr&&tr.top>=top-1&&tr.bottom<=end+1)||Math.abs(all.top-top)<=1.5;return r}"""
-KB_ON="(k)=>{const vv=visualViewport;window.__k=k;if(!window.__vvh){window.__vvh=1;Object.defineProperty(vv,'height',{configurable:true,get:()=>innerHeight-(window.__k||0)})}vv.dispatchEvent(new Event('resize'))}"
+KB_ON="(k)=>{const vv=visualViewport;window.__k=k;if(!window.__vvh){window.__vvh=1;if(/iPhone|iPod/.test(navigator.userAgent)){window.__ios=1;Object.defineProperty(vv,'offsetTop',{configurable:true,get:()=>window.__k?Math.min(scrollY,window.__k):0})}Object.defineProperty(vv,'height',{configurable:true,get:()=>innerHeight-(window.__k||0)})}vv.dispatchEvent(new Event('resize'))}"
 res={'engine':TAG,'rough':[],'moves':0,'size':SIZE,'checks':0,'fail':[],'tall':[],'errors':[],'steps':[]}
 with sync_playwright() as p:
     b=getattr(p,ENG).launch();kw={'viewport':{'width':W,'height':H},'has_touch':W<720}

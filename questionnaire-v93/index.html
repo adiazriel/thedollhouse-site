@@ -1241,8 +1241,11 @@ const vv=window.visualViewport,BAR=/iPhone|iPod/.test(navigator.userAgent)?64:0,
    field first puts the page in its final place, then focuses the field: when the keyboard arrives, nothing is left to move.
    kbH: the height of this phone's keyboard once seen, a generous guess before that. due: until when a keyboard is expected */
 let kbH=0,due=0,sliding=0;const real=()=>!!vv&&vv.height<baseH*.8,guess=()=>kbH||Math.round(baseH*.5);
+/* where the visible part starts, counted the way getBoundingClientRect counts. On iPhones that is always 0: their rectangles already
+   start at the visible part, while visualViewport.offsetTop repeats the scroll. Adding it made the page chase its own movement */
+const viewTop=()=>!vv||BAR?0:vv.offsetTop;
 /* the part of the screen a question may use: 20px free at the top; 12px above the keyboard, 24px above the fixed button and its fade */
-const sight=()=>{const nav=$('#nav'),t=vv?vv.offsetTop:0,kbd=document.body.classList.contains('kb'),b=vv?vv.offsetTop+(kbd&&!real()?baseH-guess():vv.height)-(kbd?BAR:0):innerHeight,e=$('#send-e');
+const sight=()=>{const nav=$('#nav'),t=viewTop(),kbd=document.body.classList.contains('kb'),b=vv?t+(kbd&&!real()?baseH-guess():vv.height)-(kbd?BAR:0):innerHeight,e=$('#send-e');
  const fixed=phone()&&!nav.hidden&&getComputedStyle(nav).position==='fixed';
  let end=fixed?Math.min(b-12,nav.getBoundingClientRect().top-24):b-12;
  if(fixed&&e.textContent&&getComputedStyle(e).position==='fixed')end=Math.min(end,e.getBoundingClientRect().top-12);
@@ -1253,11 +1256,15 @@ const box=list=>{const r=list.filter(x=>x&&!x.hidden&&x.offsetParent).map(x=>x.g
 const opens=q=>$$('section.on .q[data-if]').filter(x=>x!==q&&!x.hidden&&x.dataset.if.split('&').some(c=>q.querySelector(`[name="${c.split('=')[0]}"]`)));
 /* how far the page has to move for the question. h: the question, the control in hand, what has just opened, whether an error is shown,
    and still: a helper button of the field was tapped, so the page only moves if something would otherwise be cut off below */
+/* a short phone: what must be in view is taller than the room under the usual top margin, so the margin gives way, down to 4px */
+const tight=(need,v)=>Math.max(0,Math.min(16,need-(v.end-v.top)));
 const offBy=h=>{const q=h.q;if(Date.now()<sliding||!q.isConnected||q.hidden||!q.offsetParent)return 0;
  /* the star's styles are open: the name field goes to the top, so the styles are in full view under it */
- if(phone()&&q.querySelector('#styles:not([hidden])')){const d=q.querySelector('.row').getBoundingClientRect().top-sight().top;return Math.abs(d)<1?0:d}
+ if(phone()&&q.querySelector('#styles:not([hidden])')){/* the greeting's line (24px and 8px above it) is still opening at this moment: it is counted as open already */
+  const v=sight(),top=q.querySelector('.row').getBoundingClientRect().top,line=getComputedStyle(q.querySelector('.hello')),need=$('#styles').getBoundingClientRect().bottom-top+32-parseFloat(line.height)-parseFloat(line.marginTop);
+  const d=top-v.top+tight(need,v);return Math.abs(d)<1?0:d}
  /* the country search: its question goes to the top at once, so the list that opens while typing has its place already */
- if(document.body.classList.contains('kb')&&(h.seat||document.activeElement)===cs.inp&&!h.error){const d=q.getBoundingClientRect().top-sight().top;return Math.abs(d)<1?0:d}
+ if(document.body.classList.contains('kb')&&(h.seat||document.activeElement)===cs.inp&&!h.error){const v=sight(),r=q.getBoundingClientRect(),i=cs.inp.getBoundingClientRect(),d=r.top-v.top+(cs.box.hidden||!real()?0:Math.max(0,Math.min(i.top-r.top+16,cs.box.getBoundingClientRect().bottom-r.top-(v.end-v.top))));return Math.abs(d)<1?0:d}
  const v=sight(),room=v.end-v.top,all=box([q,...opens(q)]),a=h.seat||document.activeElement;if(!all||room<=0)return 0;
  let core=all;
  if(all.bottom-all.top>room){

@@ -5,9 +5,9 @@ import sys,json,os
 from playwright.sync_api import sync_playwright
 ENG,SIZE=sys.argv[1],sys.argv[2];W,H=map(int,SIZE.split('x'))
 U=os.environ.get('V93_URL','http://127.0.0.1:8093/questionnaire-v93/')
-KB_ON="(k)=>{const vv=visualViewport;window.__k=k;if(!window.__vvh){window.__vvh=1;Object.defineProperty(vv,'height',{configurable:true,get:()=>innerHeight-(window.__k||0)})}vv.dispatchEvent(new Event('resize'))}"
+KB_ON="(k)=>{const vv=visualViewport;window.__k=k;if(!window.__vvh){window.__vvh=1;if(/iPhone|iPod/.test(navigator.userAgent)){window.__ios=1;Object.defineProperty(vv,'offsetTop',{configurable:true,get:()=>window.__k?Math.min(scrollY,window.__k):0})}Object.defineProperty(vv,'height',{configurable:true,get:()=>innerHeight-(window.__k||0)})}vv.dispatchEvent(new Event('resize'))}"
 STATE="""()=>{const vv=visualViewport,nav=document.querySelector('#nav'),q=document.querySelector('.q.name'),r=x=>x.getBoundingClientRect();
- const fixed=!nav.hidden&&nav.getClientRects().length>0&&getComputedStyle(nav).position==='fixed',vb=vv.offsetTop+vv.height,top=vv.offsetTop+20,end=fixed?Math.min(r(nav).top-24,vb-12):vb-12;
+ const fixed=!nav.hidden&&nav.getClientRects().length>0&&getComputedStyle(nav).position==='fixed',vb=(window.__ios?0:vv.offsetTop)+vv.height,top=(window.__ios?0:vv.offsetTop)+20,end=fixed?Math.min(r(nav).top-24,vb-12):vb-12;
  const moods=[...document.querySelectorAll('.moods button')],st=document.querySelector('#styles');
  return{focus:document.activeElement.id||document.activeElement.tagName,kb:document.body.classList.contains('kb'),y:Math.round(scrollY),top,end,room:end-top,
   qTop:r(q).top,qBottom:r(q).bottom,title:r(q.querySelector('label')).top,field:[r(nick).top,r(nick).bottom],open:!st.hidden,

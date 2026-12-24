@@ -3,7 +3,7 @@ import sys,json,os
 from playwright.sync_api import sync_playwright
 ENG,SIZE=sys.argv[1],sys.argv[2];W,H=map(int,SIZE.split('x'));SHOTS=len(sys.argv)>3
 U=os.environ.get('V93_URL','http://127.0.0.1:8093/questionnaire-v93/')
-KB_ON="(k)=>{const vv=visualViewport;window.__k=k;if(!window.__vvh){window.__vvh=1;Object.defineProperty(vv,'height',{configurable:true,get:()=>innerHeight-(window.__k||0)})}vv.dispatchEvent(new Event('resize'))}"
+KB_ON="(k)=>{const vv=visualViewport;window.__k=k;if(!window.__vvh){window.__vvh=1;if(/iPhone|iPod/.test(navigator.userAgent)){window.__ios=1;Object.defineProperty(vv,'offsetTop',{configurable:true,get:()=>window.__k?Math.min(scrollY,window.__k):0})}Object.defineProperty(vv,'height',{configurable:true,get:()=>innerHeight-(window.__k||0)})}vv.dispatchEvent(new Event('resize'))}"
 ROWS="()=>[...document.querySelectorAll('#abroad-l li')].map(x=>x.textContent)"
 out={'engine':ENG,'size':SIZE,'fail':[],'checks':0}
 def ok(cond,why,got=None):
@@ -61,7 +61,7 @@ with sync_playwright() as p:
     # the clear button with the keyboard open: focus stays, page still
     pg.locator('#abroad').click();pg.evaluate(KB_ON,round(H*.42) if W<720 else 0);pg.wait_for_timeout(1300);y=pg.evaluate("scrollY")
     bx=pg.locator('#abroad-x').bounding_box();pg.mouse.move(bx['x']+22,bx['y']+22);pg.mouse.down();pg.mouse.up();pg.wait_for_timeout(1300)
-    s=pg.evaluate("(()=>{const b=document.querySelector('#abroad-b');return[document.activeElement.id,document.querySelector('#abroad').value,document.querySelector('#abroad-v').value,scrollY,b.hidden?null:b.getBoundingClientRect().bottom,visualViewport.offsetTop+visualViewport.height-12,document.body.classList.contains('kb')]})()")
+    s=pg.evaluate("(()=>{const b=document.querySelector('#abroad-b');return[document.activeElement.id,document.querySelector('#abroad').value,document.querySelector('#abroad-v').value,scrollY,b.hidden?null:b.getBoundingClientRect().bottom,(window.__ios?0:visualViewport.offsetTop)+visualViewport.height-12,document.body.classList.contains('kb')]})()")
     # the page stays still, unless the list that opens again would be cut off: then it moves just enough to show it
     ok(s[:3]==['abroad','',''] and (W>=720 or s[6]) and (abs(s[3]-y)<=1 or (s[4] is not None and abs(s[4]-s[5])<=1.5)),'clear: empties the field, keeps the focus and the keyboard, the page moves no more than the list needs',s+[y])
     # tap a row

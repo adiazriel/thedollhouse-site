@@ -8,7 +8,7 @@ ENG,SIZE=sys.argv[1],sys.argv[2];W,H=map(int,SIZE.split('x'));KH=round(H*.42)
 U=os.environ.get('V93_URL','http://127.0.0.1:8093/questionnaire-v93/')
 IPHONE='Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1'
 ANDROID='Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36'
-KB_ON="(k)=>{const vv=visualViewport;window.__k=k;if(!window.__vvh){window.__vvh=1;Object.defineProperty(vv,'height',{configurable:true,get:()=>innerHeight-(window.__k||0)})}vv.dispatchEvent(new Event('resize'))}"
+KB_ON="(k)=>{const vv=visualViewport;window.__k=k;if(!window.__vvh){window.__vvh=1;if(/iPhone|iPod/.test(navigator.userAgent)){window.__ios=1;Object.defineProperty(vv,'offsetTop',{configurable:true,get:()=>window.__k?Math.min(scrollY,window.__k):0})}Object.defineProperty(vv,'height',{configurable:true,get:()=>innerHeight-(window.__k||0)})}vv.dispatchEvent(new Event('resize'))}"
 FRAMES="(()=>{window.__ys=[];const f=t=>{window.__ys.push([t,scrollY]);requestAnimationFrame(f)};requestAnimationFrame(f)})()"
 out={'engine':ENG,'size':SIZE,'checks':0,'fail':[]}
 def ok(c,what,info=None):
@@ -42,7 +42,7 @@ with sync_playwright() as p:
             if pg.evaluate("s=>{const x=document.querySelector(s);return !!x&&x.getClientRects().length>0}",sel):return
             pg.evaluate("document.activeElement.blur()");pg.click('[data-next]:visible');pg.wait_for_timeout(900)
         raise Exception('not reached '+sel)
-    EDGE="s=>{const x=document.querySelector(s),vv=visualViewport;return[x.getBoundingClientRect().bottom,vv.offsetTop+vv.height,document.body.classList.contains('kb'),scrollY]}"
+    EDGE="s=>{const x=document.querySelector(s),vv=visualViewport;return[x.getBoundingClientRect().bottom,(window.__ios?0:vv.offsetTop)+vv.height,document.body.classList.contains('kb'),scrollY]}"
     for name,ua,bar in (('iPhone',IPHONE,64),('Android',ANDROID,0)):
         c,pg=ctx(ua)
         # the nickname: no real name offered
