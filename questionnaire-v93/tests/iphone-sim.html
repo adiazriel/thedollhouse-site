@@ -1,5 +1,6 @@
 <!doctype html><body style="margin:0"><script>
-(async()=>{const g=k=>new URLSearchParams(location.search).get(k),W=ms=>new Promise(r=>setTimeout(r,ms));localStorage.clear();
+/* a test page: it empties the saved draft, so it runs on a test machine only */
+(async()=>{if(!/^(localhost|127\.0\.0\.1)$/.test(location.hostname))throw Error('tests only');const g=k=>new URLSearchParams(location.search).get(k),W=ms=>new Promise(r=>setTimeout(r,ms));localStorage.clear();
 const f=document.createElement('iframe');f.style.cssText=`width:${g('w')}px;height:${g('h')}px;border:0`;f.src='/'+g('d')+'/index.html?x='+Date.now();document.body.append(f);await new Promise(r=>f.onload=r);await W(1300);
 const w=f.contentWindow,d=w.document,V=w.visualViewport,K=+g('k'),BAR=+g('bar');const err=[];w.addEventListener('error',e=>err.push(e.message));let up=false;
 Object.defineProperty(V,'height',{configurable:true,get:()=>up?K:w.innerHeight});const clear=K-BAR;
