@@ -19,7 +19,7 @@ with sync_playwright() as p:
         pg.wait_for_timeout(100)
     b.close()
 out=got[0] if got else ['timed out']
-bad=[l for l in out if 'HIDDEN' in l or 'ERRORS' in l or 'timed out' in l or ('problems' in l and not l.rstrip().endswith('problems 0')) or '    at ' in l]
+bad=[l for l in out if 'HIDDEN' in l or 'WRONG' in l or 'ERRORS' in l or 'timed out' in l or ('problems' in l and not l.rstrip().endswith('problems 0')) or '    at ' in l]
 for l in out:
     if '"turns"' in l and 'problems' not in l:
         m=json.loads(l[l.index('{'):l.index('}')+1])

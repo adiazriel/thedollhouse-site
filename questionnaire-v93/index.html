@@ -1327,9 +1327,9 @@ let seating=false;
 const seat=el=>{const q=el.closest('.q');if(!phone()||!q)return el.focus();const y=scrollY,h={q,el,seat:el};
  const place=()=>{const to=scrollY+offBy(h);if(Math.abs(to-scrollY)<1)return;stretch(to);scrollTo({top:to,behavior:'instant'})};
  rest();if(!real()){due=Date.now()+1200;setTimeout(()=>{if(!real())kbWatch()},1250)}
- seating=true;kb();place();el.focus({preventScroll:true});place();seating=false;held=h;watch();
+ seating=true;kb();place();el.focus({preventScroll:true});if(el.value&&el.selectionStart!=null){const n=el.value.length;el.setSelectionRange(n,n)}place();seating=false;held=h;watch();
  const by=scrollY-y;if(Math.abs(by)<1||calm)return;sliding=Date.now()+320;
- document.body.animate([{transform:`translateY(${by}px)`},{transform:'none'}],{duration:300,easing:'cubic-bezier(.2,.7,.2,1)'})};
+ document.body.animate([{transform:`translateY(${by}px)`},{transform:'none'}],{duration:300,easing:'cubic-bezier(.2,.7,.2,1)',fill:'forwards'}).finished.then(a=>a.cancel())};
 /* a real tap only: not a scroll, and not a tap inside the field already being written in */
 let tapY=NaN;f.addEventListener('touchstart',e=>{tapY=e.touches.length===1?e.touches[0].clientY:NaN},{passive:true});
 f.addEventListener('touchend',e=>{const x=e.target;if(!phone()||!x.matches?.(TYPED)||x===document.activeElement||!(Math.abs(e.changedTouches[0].clientY-tapY)<10))return;e.preventDefault();seat(x)},{passive:false});

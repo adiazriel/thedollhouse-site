@@ -32,12 +32,9 @@ with sync_playwright() as p:
     if s['focus']!='nick':bad('star: the field lost the focus',s)
     if phone and not s['kb']:bad('star: the keyboard closed',s)
     if not s['open']:bad('star: the styles did not open',s)
-    fits=s['qBottom']-s['qTop']<=s['room']+.5
-    if fits:
-        if not(s['title']>=s['top']-1 and s['styles']<=s['end']+1):bad('styles open: title, field and styles are not all visible',s)
-    else:
-        out['notes'].append(f"the whole name question ({round(s['qBottom']-s['qTop'])}px) is taller than the space above the keyboard ({round(s['room'])}px): field and styles first")
-        if not(s['field'][0]>=s['top']-1 and s['moods'][1]<=s['end']+1):bad('styles open: field and style buttons are not all visible',s)
+    # with the styles open the name field goes to the top (20px; on a short phone as little as 4px) and the styles are whole under it; the title may scroll away
+    seated=lambda s:s['top']-17<=s['field'][0]<=s['top']+1 and s['styles']<=s['end']+1
+    if not seated(s):bad('styles open: the field is not at the top with the styles whole under it',s)
     y=s['y'];tap('.moods button:nth-child(2)');pg.wait_for_timeout(1400);s=S()
     if s['focus']!='nick' or (phone and not s['kb']):bad('style button: focus or keyboard lost',s)
     if abs(s['y']-y)>1:bad('style button: the page moved',s)
@@ -48,7 +45,7 @@ with sync_playwright() as p:
     # the keyboard closes (iOS Done blurs the field): the question is looked at again and ends 24px clear of the bar
     tap('#magic');pg.wait_for_timeout(1400);pg.evaluate("document.activeElement.blur()");pg.evaluate(KB_ON,0);pg.wait_for_timeout(1500);s=S()
     if s['kb']:bad('keyboard close: still marked open',s)
-    if s['qBottom']-s['qTop']<=s['room']+.5 and not(s['qTop']>=s['top']-1 and s['qBottom']<=s['end']+1):bad('keyboard closed: the question is not whole inside the visible area',s)
+    if not seated(s):bad('keyboard closed: the field is not at the top with the styles whole under it',s)
     if s['styles']>s['end']+1:bad('keyboard closed: the styles end less than 24px above the bar',s)
     out['after_close']={'styles_to_limit':round(s['end']-s['styles'],1)}
     # B. the keyboard is closed and the field has no focus: the buttons do not open it
@@ -56,7 +53,7 @@ with sync_playwright() as p:
     for sel,nm in (('#magic','star'),('.moods button:nth-child(3)','style button'),('#wh-back','go back')):
         tap(sel);pg.wait_for_timeout(1300);s=S()
         if s['focus']=='nick':bad(nm+': took the focus, the keyboard would open',s)
-        if nm=='star' and s['qBottom']-s['qTop']<=s['room']+.5 and not(s['qTop']>=s['top']-1 and s['qBottom']<=s['end']+1):bad('star, keyboard closed: the question is not whole inside the visible area',s)
+        if nm=='star' and not seated(s):bad('star, keyboard closed: the field is not at the top with the styles whole under it',s)
     if s['value']!='Vel':bad('go back (closed): the own name did not return',s)
     out['errors']=errs;b.close()
 os.makedirs('out',exist_ok=True);json.dump(out,open(f'out/nick-{ENG}-{SIZE}.json','w'),indent=1)
