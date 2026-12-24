@@ -1053,7 +1053,7 @@ $('#hback').addEventListener('click',()=>{if(busy||walk||cur<1||cur>LAST)return;
 f.addEventListener('input',e=>{cond();grow();save();hints();wake();if(e.target.closest('#dob')){say('dob-e','');$$('#dob input').forEach(x=>x.setAttribute('aria-invalid','false'))}if(e.target.getAttribute('aria-invalid')==='true')say(e.target.id+'-e','',e.target)});
 /* date of birth: two digits move on to the next box, Backspace in an empty one steps back */
 $$('#dob input').forEach((x,i,all)=>{
- x.addEventListener('input',e=>{if(i<2&&/^\d\d$/.test(x.value)&&/^insert(Composition)?Text$/.test(e.inputType||'')&&document.activeElement===x){all[i+1].focus();all[i+1].select()}});
+ x.addEventListener('input',e=>{if(i<2&&/^\d\d$/.test(x.value)&&/^insert(Composition)?Text$/.test(e.inputType||'')&&document.activeElement===x){all[i+1].focus({preventScroll:true});all[i+1].select()}});
  x.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!x.value&&i){e.preventDefault();all[i-1].focus()}})});
 f.addEventListener('change',e=>{cond();if(e.target.matches('[type=radio],[type=checkbox]')){const m=e.target.closest('.q')?.querySelector('.err');if(m)m.textContent=''}save();hints();wake()});
 
@@ -1237,8 +1237,12 @@ if(back>0){resume=true;$('#start-t').textContent='Continue where I stopped'}
    until everything has settled. A finger on the page stops it: the person is scrolling. */
 /* iPhones float their autofill bar over the last 64px above the keyboard and don't tell the page: that strip counts as covered */
 const vv=window.visualViewport,BAR=/iPhone|iPod/.test(navigator.userAgent)?64:0,TYPED='input:not([type=radio],[type=checkbox],[type=file],[type=hidden]),textarea';let baseW=0,baseH=0,passes=[],glideId=0,run=null,holding=0,held=null,moved=0;
+/* phones scroll a covered field into view on their own, and a second movement of ours on top of that is a jump. So a tap on a text
+   field first puts the page in its final place, then focuses the field: when the keyboard arrives, nothing is left to move.
+   kbH: the height of this phone's keyboard once seen, a generous guess before that. due: until when a keyboard is expected */
+let kbH=0,due=0,sliding=0;const real=()=>!!vv&&vv.height<baseH*.8,guess=()=>kbH||Math.round(baseH*.5);
 /* the part of the screen a question may use: 20px free at the top; 12px above the keyboard, 24px above the fixed button and its fade */
-const sight=()=>{const nav=$('#nav'),t=vv?vv.offsetTop:0,b=vv?vv.offsetTop+vv.height-(document.body.classList.contains('kb')?BAR:0):innerHeight,e=$('#send-e');
+const sight=()=>{const nav=$('#nav'),t=vv?vv.offsetTop:0,kbd=document.body.classList.contains('kb'),b=vv?vv.offsetTop+(kbd&&!real()?baseH-guess():vv.height)-(kbd?BAR:0):innerHeight,e=$('#send-e');
  const fixed=phone()&&!nav.hidden&&getComputedStyle(nav).position==='fixed';
  let end=fixed?Math.min(b-12,nav.getBoundingClientRect().top-24):b-12;
  if(fixed&&e.textContent&&getComputedStyle(e).position==='fixed')end=Math.min(end,e.getBoundingClientRect().top-12);
@@ -1249,8 +1253,12 @@ const box=list=>{const r=list.filter(x=>x&&!x.hidden&&x.offsetParent).map(x=>x.g
 const opens=q=>$$('section.on .q[data-if]').filter(x=>x!==q&&!x.hidden&&x.dataset.if.split('&').some(c=>q.querySelector(`[name="${c.split('=')[0]}"]`)));
 /* how far the page has to move for the question. h: the question, the control in hand, what has just opened, whether an error is shown,
    and still: a helper button of the field was tapped, so the page only moves if something would otherwise be cut off below */
-const offBy=h=>{const q=h.q;if(!q.isConnected||q.hidden||!q.offsetParent)return 0;
- const v=sight(),room=v.end-v.top,all=box([q,...opens(q)]),a=document.activeElement;if(!all||room<=0)return 0;
+const offBy=h=>{const q=h.q;if(Date.now()<sliding||!q.isConnected||q.hidden||!q.offsetParent)return 0;
+ /* the star's styles are open: the name field goes to the top, so the styles are in full view under it */
+ if(phone()&&q.querySelector('#styles:not([hidden])')){const d=q.querySelector('.row').getBoundingClientRect().top-sight().top;return Math.abs(d)<1?0:d}
+ /* the country search: its question goes to the top at once, so the list that opens while typing has its place already */
+ if(document.body.classList.contains('kb')&&(h.seat||document.activeElement)===cs.inp&&!h.error){const d=q.getBoundingClientRect().top-sight().top;return Math.abs(d)<1?0:d}
+ const v=sight(),room=v.end-v.top,all=box([q,...opens(q)]),a=h.seat||document.activeElement;if(!all||room<=0)return 0;
  let core=all;
  if(all.bottom-all.top>room){
   const field=a?.matches?.(TYPED)&&q.contains(a)?a:null,slot=h.el?.closest?.('.slot'),err=[...q.querySelectorAll('.err')].filter(x=>x.textContent);
@@ -1293,11 +1301,13 @@ const tend=h=>{rest();held=h;glide(offBy(h));watch()};
    for a moment, the question is measured where the page will rest, and the page glides there instead of dropping */
 const keep=y=>{const b=document.body;lengthen('--hold',y);scrollTo({top:y,behavior:'instant'});clearTimeout(holding);holding=setTimeout(()=>b.style.removeProperty('--hold'),700)};
 const ease=h=>{const y=scrollY,low=Math.max(0,most());scrollTo({top:low,behavior:'instant'});const by=h?offBy(h):0;scrollTo({top:y,behavior:'instant'});
- rest();if(h)held=h;glide(low+by-y);watch()};
+ rest();if(h){held=h;stretch(low+by)}glide(low+by-y);watch()};
 const inHand=()=>{const a=document.activeElement,q=a?.matches?.('input,textarea,select')&&f.contains(a)?a.closest('.q'):null;return q?{q,el:a,opened:held?.q===q?held.opened:null}:null};
 const kb=()=>{if(innerWidth!==baseW){baseW=innerWidth;baseH=0}baseH=Math.max(baseH,innerHeight);
- const on=phone()&&!!vv&&vv.height<baseH*.8,b=document.body,was=b.classList.contains('kb'),y=scrollY;if(on){clearTimeout(holding);b.style.removeProperty('--hold')}
- b.classList.toggle('kb',on);b.style.setProperty('--kbh',on?baseH-vv.height+'px':'0px');
+ const on=phone()&&(real()||Date.now()<due),b=document.body,was=b.classList.contains('kb'),y=scrollY;if(on){clearTimeout(holding);b.style.removeProperty('--hold')}
+ b.classList.toggle('kb',on);if(real())kbH=baseH-vv.height;
+ /* never shorter while it is open: the page must not be cut from under the place it stands in */
+ b.style.setProperty('--kbh',on?Math.max(was?parseFloat(b.style.getPropertyValue('--kbh'))||0:0,guess())+'px':'0px');
  if(was&&!on&&phone()&&y>most()+1)keep(y);
  csFit();return on!==was};
 /* the keyboard opening, closing or resizing: the question in hand is looked at again; with nothing in hand, the last one,
@@ -1305,8 +1315,20 @@ const kb=()=>{if(innerWidth!==baseW){baseW=innerWidth;baseH=0}baseH=Math.max(bas
 const kbWatch=()=>{const turned=kb(),h=inHand()||(turned&&Date.now()-moved>600&&held?.q.isConnected&&held.q.closest('section.on')?{...held,still:false}:null);
  if(!lent()||!turned){if(h)tend(h);return}
  ease(h)};
+/* the tap: the page takes its place at once, and the way there is only drawn, as one slide of 0.3s */
+let seating=false;
+const seat=el=>{const q=el.closest('.q');if(!phone()||!q)return el.focus();const y=scrollY,h={q,el,seat:el};
+ const place=()=>{const to=scrollY+offBy(h);if(Math.abs(to-scrollY)<1)return;stretch(to);scrollTo({top:to,behavior:'instant'})};
+ rest();if(!real()){due=Date.now()+1200;setTimeout(()=>{if(!real())kbWatch()},1250)}
+ seating=true;kb();place();el.focus({preventScroll:true});place();seating=false;held=h;watch();
+ const by=scrollY-y;if(Math.abs(by)<1||calm)return;sliding=Date.now()+320;
+ document.body.animate([{transform:`translateY(${by}px)`},{transform:'none'}],{duration:300,easing:'cubic-bezier(.2,.7,.2,1)'})};
+/* a real tap only: not a scroll, and not a tap inside the field already being written in */
+let tapY=NaN;f.addEventListener('touchstart',e=>{tapY=e.touches.length===1?e.touches[0].clientY:NaN},{passive:true});
+f.addEventListener('touchend',e=>{const x=e.target;if(!phone()||!x.matches?.(TYPED)||x===document.activeElement||!(Math.abs(e.changedTouches[0].clientY-tapY)<10))return;e.preventDefault();seat(x)},{passive:false});
+f.addEventListener('click',e=>{const x=e.target.closest('label')?.control;if(!phone()||!x?.matches(TYPED)||e.target===x)return;e.preventDefault();if(x!==document.activeElement)seat(x)});
 vv?.addEventListener('resize',kbWatch);addEventListener('resize',kbWatch);
-f.addEventListener('focusin',e=>{if(!e.target.matches('input,textarea,select'))return;kb();const q=e.target.closest('.q');if(q)tend({q,el:e.target})});
+f.addEventListener('focusin',e=>{if(seating||!e.target.matches('input,textarea,select'))return;kb();const q=e.target.closest('.q');if(q)tend({q,el:e.target})});
 addEventListener('touchmove',()=>{moved=Date.now();rest()},{passive:true});addEventListener('wheel',rest,{passive:true});
 /* an answer: whatever it opens (another question, the styles, the list of countries, an error, a longer text) is brought into view with it.
    It only scrolls: nothing takes the focus and no keyboard opens. Heard on the way down, so it sees what was shut before the answer */
@@ -1325,7 +1347,7 @@ const after=()=>{if(shut&&phone()&&stood>most()+1)keep(stood)};
    the finger and no tap is lost. Continue then closes the keyboard itself, by moving on to the next step. */
 f.addEventListener('mousedown',e=>{if(phone()&&document.activeElement?.matches?.(TYPED)&&e.target.closest('button,label:has([type=radio],[type=checkbox])'))e.preventDefault()});
 f.addEventListener('keydown',e=>{if(e.key!=='Enter'||e.isComposing||!phone()||!e.target.matches('input:not([type=radio],[type=checkbox],[type=file])'))return;
- e.preventDefault();const a=fields(),nx=a[a.indexOf(e.target)+1];if(nx)nx.focus();else advance($('#nav [data-next]'))});
+ e.preventDefault();const a=fields(),nx=a[a.indexOf(e.target)+1];if(nx?.matches(TYPED))seat(nx);else if(nx)nx.focus();else advance($('#nav [data-next]'))});
 mq.addEventListener('change',()=>{paint();kb()});paint();kb();
 
 }</script>
